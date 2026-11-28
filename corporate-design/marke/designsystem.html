@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Designsystem Michael Oeser</title>
+<link rel="icon" href="../../website/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../website/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../website/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="designsystem.css">
 <script src="designsystem.js"></script>
 <style>
@@ -111,6 +114,8 @@
         </div>
       </div><figcaption>9 Aufzählung links: Punkte nacheinander einblenden</figcaption></figure>
     </div>
+    <button type="button" class="v-nochmal">Alle nochmal abspielen</button>
+    <button type="button" class="v-modus">Schrift: Pixel (umschalten auf weich)</button>
     <p class="rubrik" style="margin-top:56px">Vollbilder: hell oder dunkel</p>
     <p class="klein" style="margin-top:0">Je Video entscheiden. Im Code: <code>.dunkel</code> an Kapitelkarte und Grafik, <code>.hell</code> an der Endkarte; bei heller Endkarte <code>logo-farbig.svg</code> statt <code>logo-negativ.svg</code> (weiß mit Rot).</p>
     <div class="v-raster">
@@ -149,8 +154,8 @@
         <div class="v-fuss v-ein" style="--i:2"><img src="../logo/final/logo-negativ.svg" alt="Michael Oeser"><span>Danke fürs <em>Zuschauen.</em></span></div>
       </div></div><figcaption>7 Endkarte dunkel (gestrichelt: Platz für YouTube-Elemente, im Video unsichtbar)</figcaption></figure>
     </div>
-    <button type="button" id="v-nochmal">Alle nochmal abspielen</button>
-    <button type="button" id="v-modus">Schrift: Pixel (umschalten auf weich)</button>
+    <button type="button" class="v-nochmal">Alle nochmal abspielen</button>
+    <button type="button" class="v-modus">Schrift: Pixel (umschalten auf weich)</button>
   </section>
 
   <section>
@@ -198,13 +203,13 @@
     });
   };
   const vSpielen = () => { neuStart(vb); pixelSpielen(); };
-  document.getElementById('v-modus').onclick = e => {
+  document.querySelectorAll('.v-modus').forEach(k => k.onclick = () => {
     modus = modus === 'pixel' ? 'weich' : 'pixel';
     pixelEls.forEach(el => { el.classList.toggle('v-ein', modus === 'weich'); pixel(el)(1); });
-    e.target.textContent = modus === 'pixel' ? 'Schrift: Pixel (umschalten auf weich)' : 'Schrift: weich (umschalten auf Pixel)';
+    document.querySelectorAll('.v-modus').forEach(m => m.textContent = modus === 'pixel' ? 'Schrift: Pixel (umschalten auf weich)' : 'Schrift: weich (umschalten auf Pixel)');
     vSpielen();
-  };
-  document.getElementById('v-nochmal').onclick = vSpielen;
+  });
+  document.querySelectorAll('.v-nochmal').forEach(k => k.onclick = vSpielen);
   document.fonts.ready.then(() => setTimeout(vSpielen, 300));
 </script>
 </body>
