@@ -87,10 +87,9 @@
 .an .v-ort i{transform:scale(1)}
 .v-ort b{display:block;font-size:1.9cqw;font-weight:500;letter-spacing:-.02em}
 
-/* 5 Zitat: groß, Mitte, kursives Ende */
+/* 5 Kernaussage: eine Headline groß über dem Bild, kursives Ende, ohne Namen (Zitate mit Namen: 14 Vollbild-Zitat) */
 .v-zitat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 12cqw;background:rgba(15,15,14,.72)}
-.v-zitat q{font-size:4cqw;font-weight:500;letter-spacing:-.04em;line-height:1.08;quotes:"„" "“"}
-.v-zitat .v-rubrik{margin-top:2cqw}
+.v-zitat > div{font-size:4.6cqw;font-weight:500;letter-spacing:-.04em;line-height:1.05;max-width:70cqw}
 
 /* 6 Kapitelleiste: Fortschritt unten mit Kapitelnamen */
 .v-leiste{position:absolute;left:5cqw;right:5cqw;bottom:3.5cqw;display:flex;gap:.6cqw}
@@ -184,6 +183,42 @@
 .v-zitat-voll.dunkel{background:var(--nacht);color:var(--nacht-text)}
 .v-zitat-voll.dunkel .v-rubrik{color:var(--nacht-grau)}
 
+/* ===== 15 Browserfenster, ergänzt am 28.11.2026: Screenshot oder Screen Recording im flachen Fenster =====
+   Im Fenster steht ein ganzseitiger Screenshot (img) oder ein Video in .v-inhalt. Ablauf (Scrollen, Bereich, Klick) steuert die Timeline. */
+.v-web{position:absolute;inset:0;background:var(--papier);color:var(--tinte);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.4cqw}
+.v-web.dunkel{background:var(--nacht);color:var(--nacht-text)}
+.v-web > .v-rubrik{align-self:flex-start;margin-left:7.5cqw}
+/* Das Fenster: Kopfleiste mit drei grauen Punkten und Adresszeile, darunter die Seite. Flach, keine Schatten */
+.v-fenster{width:85cqw;border:1px solid var(--linie);border-radius:var(--radius);overflow:hidden;background:var(--papier-tief)}
+.dunkel .v-fenster{border-color:var(--nacht-linie);background:var(--nacht-tief)}
+.v-kopf-leiste{display:flex;align-items:center;gap:.5cqw;height:2.6cqw;padding:0 1cqw;border-bottom:1px solid var(--linie)}
+.dunkel .v-kopf-leiste{border-color:var(--nacht-linie)}
+.v-kopf-leiste i{width:.6cqw;height:.6cqw;border-radius:50%;background:var(--linie)}
+.dunkel .v-kopf-leiste i{background:var(--nacht-linie)}
+.v-adresse{margin:0 auto;padding:.3cqw 1.6cqw;border-radius:999px;background:var(--papier);font-size:1cqw;color:var(--grau);letter-spacing:-.01em}
+.dunkel .v-adresse{background:var(--nacht);color:var(--nacht-grau)}
+.v-seite{position:relative;aspect-ratio:16/9;overflow:hidden;background:#fff}
+.v-inhalt{position:absolute;inset:0;transform-origin:0 0}
+.v-inhalt img{position:absolute;left:0;top:0;display:block;width:100%}
+/* Markierter Bereich (roter Rahmen wie bei 13) und Mauszeiger mit Klickring für Screen Recordings */
+.v-bereich{position:absolute;box-shadow:inset 0 0 0 2px var(--rot);border-radius:var(--radius);opacity:0;transition:opacity var(--dauer) var(--ease)}
+.v-bereich.an{opacity:1}
+.v-zeiger{position:absolute;width:22px;transition:left 1.2s var(--ease-weich),top 1.2s var(--ease-weich)}
+.v-zeiger svg{display:block;width:100%}
+.v-ring{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:2px solid var(--rot);border-radius:50%;transform:scale(0);opacity:0}
+.v-ring.an{animation:v-ring .7s var(--ease) forwards}
+@keyframes v-ring{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.2);opacity:0}}
+/* Neben dir: kleines Fenster auf der freien Bildseite */
+.v-fenster.klein{position:absolute;right:4cqw;top:50%;width:44cqw;transform:translateY(-50%)}
+.v-fenster.klein .v-kopf-leiste{height:2cqw} .v-fenster.klein .v-adresse{font-size:.8cqw}
+/* Handy: schlichter Rahmen, gleiche Formsprache */
+.v-handy{width:20cqw;aspect-ratio:9/19.5;border:.5cqw solid var(--tinte);border-radius:2.6cqw;overflow:hidden;position:relative;background:#fff}
+.dunkel .v-handy{border-color:var(--nacht-linie)}
+.v-handy .v-seite{position:absolute;inset:0;aspect-ratio:auto}
+.v-web .v-fenster,.v-web .v-handy,.v-fenster.klein{opacity:0;translate:0 2cqw;transition:opacity var(--dauer-lang) var(--ease),translate var(--dauer-lang) var(--ease)}
+.an .v-web .v-fenster,.an .v-web .v-handy,.an .v-fenster.klein{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.v-ring{animation:none!important}}
+
 /* Hell oder dunkel je Video: Vollbilder gibt es in beiden Tönen.
    Kapitelkarte und Grafik sind standardmäßig hell, mit .dunkel dunkel; die Endkarte ist dunkel, mit .hell hell. */
 .v-kapitel.dunkel,.v-grafik.dunkel{background:var(--nacht);color:var(--nacht-text)}
@@ -193,9 +228,9 @@
 .hilfslinien .v-ende.hell .v-platz{border-color:var(--grau);color:var(--grau)}
 
 /* Korn über jeder Bühne: auf Hell abdunkelnd (multiply), auf Dunkel aufhellend (screen) */
-.v-buehne:has(.v-kapitel:not(.dunkel),.v-grafik:not(.dunkel),.v-ende.hell,.v-marker:not(.dunkel),.v-vergleich:not(.dunkel),.v-fokus:not(.dunkel),.v-zitat-voll:not(.dunkel))::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--korn);opacity:var(--korn-staerke);mix-blend-mode:multiply}
+.v-buehne:has(.v-kapitel:not(.dunkel),.v-grafik:not(.dunkel),.v-ende.hell,.v-marker:not(.dunkel),.v-vergleich:not(.dunkel),.v-fokus:not(.dunkel),.v-zitat-voll:not(.dunkel),.v-web:not(.dunkel))::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--korn);opacity:var(--korn-staerke);mix-blend-mode:multiply}
 /* Dunkle Flächen und Karten: helles Korn direkt im Hintergrund, so wirkt Nacht wie dunkles Grau statt Schwarz */
-.v-buehne:not(:has(.v-bild)),.v-fakt,.v-liste div,.v-kapitel.dunkel,.v-grafik.dunkel,.v-ende:not(.hell),.v-marker.dunkel,.v-vergleich.dunkel,.v-vergleich.dunkel > div,.v-fokus.dunkel,.v-fokus.dunkel > div,.v-zitat-voll.dunkel{background-image:var(--korn-hell)}
+.v-buehne:not(:has(.v-bild)),.v-fakt,.v-liste div,.v-kapitel.dunkel,.v-grafik.dunkel,.v-ende:not(.hell),.v-marker.dunkel,.v-vergleich.dunkel,.v-vergleich.dunkel > div,.v-fokus.dunkel,.v-fokus.dunkel > div,.v-zitat-voll.dunkel,.v-web.dunkel{background-image:var(--korn-hell)}
 
 /* Pixel-Einblendung für Überschriften, Namen, Zahlen, Zitate (nicht für Fließtext). Bewegung steckt in designsystem.js */
 .v-pixel{display:block;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat}
