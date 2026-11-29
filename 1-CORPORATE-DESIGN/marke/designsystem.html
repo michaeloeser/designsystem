@@ -35,6 +35,11 @@
   button:focus-visible{outline:2px solid var(--rot);outline-offset:3px}
   ul{padding-left:1.1em;margin:0} li{margin:0 0 6px}
   table{border-collapse:collapse;font-size:14px;width:100%} td{border-top:1px solid var(--linie);padding:8px 12px 8px 0;vertical-align:top} td:first-child{white-space:nowrap}
+  .schriften{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin:24px 0 8px}
+  .schriften > div{border:1px solid var(--linie);border-radius:var(--radius);padding:24px}
+  .probe{font-size:56px;line-height:1;letter-spacing:-.03em;margin:0 0 8px}
+  .groessen{margin-top:16px} .groessen td:first-child{white-space:normal;padding-right:24px} .groessen td:last-child{color:var(--grau);width:40%}
+  .knopf-probe{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:32px 24px;border-radius:var(--radius)}
   .v-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:24px}
   figure{margin:0} figcaption{font-size:13px;color:var(--grau);margin-top:8px}
   .v-buehne{border-radius:var(--radius)}
@@ -68,6 +73,44 @@
     <p class="rubrik">Schrift</p>
     <p class="titel">Bilder, die <em>bleiben.</em></p>
     <p class="klein">Geist für alles, Gewicht 400 und 500. Große Titel eng gesperrt; der zweite Teil endet kursiv in Instrument Serif (Zwei-Stimmen-Regel). Kleine Zeilen wie oben „Schrift“ in Großbuchstaben, weit gesperrt, mit Strich davor.</p>
+    <div class="raster schriften">
+      <div><p class="probe" style="font-family:var(--schrift);font-weight:500">Aa Geist</p><p class="klein"><b>Geist</b> 400 / 500 · Überschriften, Text, Buttons, alles. Ersatz: Helvetica Neue, Arial</p></div>
+      <div><p class="probe" style="font-family:var(--schrift-kursiv);font-style:italic">Aa Instrument</p><p class="klein"><b>Instrument Serif</b> kursiv · nur der zweite Teil einer Überschrift oder Zitate. Ersatz: Times New Roman</p></div>
+    </div>
+    <table class="groessen">
+      <tr><td><span style="font-size:clamp(54px,8.6vw,128px);font-weight:500;letter-spacing:var(--sperrung-eng);line-height:.95">Titel <em>groß</em></span></td><td>Startseite H1 · 54–128 px · 500 · −0,05 em · Zeilenhöhe 0,95</td></tr>
+      <tr><td><span style="font-size:clamp(42px,6.4vw,92px);font-weight:500;letter-spacing:-.045em;line-height:1">Abschnitt <em>H2</em></span></td><td>H2 · 42–92 px · 500 · −0,045 em · Zeilenhöhe 1</td></tr>
+      <tr><td><span style="font-size:clamp(30px,4.2vw,60px);font-weight:500;letter-spacing:-.04em;line-height:1.05">Aussage</span></td><td>Statement, Zwischentitel · 30–60 px · 500</td></tr>
+      <tr><td><span style="font-size:clamp(16px,1.3vw,18px);color:var(--grau)">Einleitung in Grau, höchstens 34 Zeichen­breiten.</span></td><td>Lead · 16–18 px · 400 · Grau</td></tr>
+      <tr><td><span style="font-size:16px;line-height:1.6">Fließtext in Geist, ruhig und gut lesbar.</span></td><td>Text · 16 px · 400 · Zeilenhöhe 1,6</td></tr>
+      <tr><td><span style="font-size:12px;letter-spacing:var(--sperrung-rubrik);text-transform:uppercase;color:var(--grau)">— Rubrik</span></td><td>Rubrik · 12 px · Großbuchstaben · +0,16 em · Strich davor</td></tr>
+    </table>
+    <p class="klein">Größen wachsen mit der Bildschirmbreite (clamp). Schriftdateien: <code>1-WEBSITE/public_html/assets/fonts/</code>.</p>
+  </section>
+
+  <section>
+    <p class="rubrik">Buttons</p>
+    <div class="raster schriften">
+      <div class="knopf-probe hell">
+        <a class="knopf voll gross" href="#">Projekt anfragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="knopf voll" href="#">Kontakt</a>
+        <a class="knopf" href="#">Alle Arbeiten</a>
+        <a class="textlink" href="#">Zum Journal <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <div class="knopf-probe dunkel">
+        <a class="knopf voll gross" href="#">Projekt anfragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="knopf voll" href="#">Kontakt</a>
+        <a class="knopf" href="#">Alle Arbeiten</a>
+        <a class="textlink" href="#">Zum Journal <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+    <table class="groessen">
+      <tr><td><code>.knopf.voll.gross</code></td><td>Hauptaktion, einmal pro Abschnitt · 48 px hoch · gefüllt in Tinte</td></tr>
+      <tr><td><code>.knopf.voll</code></td><td>Aktion in Kopfzeile und Menü · 40 px · gefüllt</td></tr>
+      <tr><td><code>.knopf</code></td><td>Nebenaktion · 40 px · 1-px-Haarlinie, beim Überfahren in Tinte</td></tr>
+      <tr><td><code>.textlink</code></td><td>Weiterlesen, Links im Text · 15 px · Unterstrich als Haarlinie</td></tr>
+    </table>
+    <p class="klein">Immer Pille (voll gerundet), Geist 500, 14 px, flach ohne Schatten. Pfeil-Icon 14 px rechts. Beim Klicken kurz auf 97 % gedrückt. Fokus: 2 px Ring in Rot, das ist der einzige rote Anteil. Auf dunklem Grund kehren sich Tinte und Papier um.</p>
   </section>
 
   <section>

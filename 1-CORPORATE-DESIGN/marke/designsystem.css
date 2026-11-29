@@ -50,6 +50,24 @@
   --korn-hell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23k)'/%3E%3C/svg%3E"); /* Korn für dunkle Flächen */
 }
 
+/* ── Buttons, ergänzt am 29.11.2026 (wie .pill und .tlink auf michaeloeser.com) ──
+   Immer Pille, flach, ohne Schatten. Rot nur als Fokusring. Auf dunklem Grund: Eltern-Element mit .dunkel. */
+.knopf{box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 22px;border-radius:999px;border:1px solid var(--linie);background:none;color:var(--tinte);font:500 14px/1 var(--schrift);text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .3s,background-color .3s,opacity .3s,scale .16s var(--ease)}
+.knopf:hover{border-color:var(--tinte)}
+.knopf.voll{background:var(--tinte);border-color:var(--tinte);color:var(--papier)}
+.knopf.voll:hover{opacity:.82}
+.knopf.gross{height:48px;padding:0 29px}
+.knopf:has(svg){padding-right:13px} .knopf.gross:has(svg){padding-right:17px}
+.knopf svg,.textlink svg{width:14px;height:14px}
+.textlink{display:inline-flex;align-items:center;gap:8px;font:500 15px var(--schrift);color:var(--tinte);text-decoration:none;padding-bottom:4px;border-bottom:1px solid var(--linie);transition:border-color .3s,scale .16s var(--ease)}
+.textlink:hover{border-color:var(--tinte)}
+:is(.knopf,.textlink):active{scale:.97}
+:is(.knopf,.textlink):focus-visible{outline:2px solid var(--rot);outline-offset:3px}
+.dunkel .knopf,.dunkel .textlink{color:var(--nacht-text);border-color:var(--nacht-linie)}
+.dunkel .knopf:hover,.dunkel .textlink:hover{border-color:var(--nacht-text)}
+.dunkel .knopf.voll{background:var(--nacht-text);border-color:var(--nacht-text);color:var(--nacht)}
+@media (prefers-reduced-motion:reduce){.knopf,.textlink{scale:none!important}}
+
 /* ── Video-Bausteine (YouTube, Reels) ──────────────────────────────────
    Alle Maße in cqw: 1cqw = 1 % der Bildbreite, bei 1920 px also 19,2 px.
    Die Bühne (.v-buehne) ist der Container; Klasse .an startet die Auftritte.
