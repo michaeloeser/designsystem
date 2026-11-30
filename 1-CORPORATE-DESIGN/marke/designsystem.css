@@ -76,7 +76,10 @@
 .v-buehne{container-type:inline-size;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--nacht);color:var(--nacht-text);font-family:var(--schrift)}
 .v-buehne > img.v-bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;} /* Videos sind farbig: Bild unverändert */
 .v-buehne em{font-family:var(--schrift-kursiv);font-style:italic;font-weight:400;letter-spacing:-.01em}
-.v-rubrik{font-size:.8cqw;letter-spacing:var(--sperrung-rubrik);text-transform:uppercase;opacity:.75}
+/* Rubrik im Video (nur Video, nicht Website): mind. 1,5cqw (29 px bei 1080p), Gewicht 500, volle Helligkeit.
+   Nur auf eigener Fläche (Kapitel, Grafik, Textmarker, Vollbild-Zitat, Browserfenster), nie frei über dem Footage,
+   nie in der Aufzählung, nie im Hochformat (9:16). Festgelegt 30.11.2026. */
+.v-rubrik{font-size:1.5cqw;font-weight:500;letter-spacing:var(--sperrung-rubrik);text-transform:uppercase}
 /* Grundauftritt: weich von unten einblenden; --i staffelt */
 .v-ein{opacity:0;transform:translateY(.8cqw);transition:opacity var(--dauer-lang) var(--ease),transform var(--dauer-lang) var(--ease);transition-delay:calc(var(--i,0) * var(--versatz) * 4)}
 .an .v-ein{opacity:1;transform:none}
@@ -139,7 +142,6 @@
 
 /* 9 Aufzählung links: Punkte kommen nacheinander, je eine dunkle Karte */
 .v-liste{position:absolute;left:5cqw;top:50%;transform:translateY(-50%);display:grid;gap:.8cqw;width:26cqw}
-.v-liste .v-rubrik{margin-bottom:.4cqw;color:var(--tinte);opacity:1}
 /* Freistehende Schrift über dem Bild (Dachzeile, Rubrik): je nach Hintergrund dunkel oder hell.
    kontrast(el, quelle) aus designsystem.js misst das Bild dahinter und setzt die Klasse selbst. */
 .v-auf-hell{color:var(--tinte)!important}
@@ -159,12 +161,13 @@
 
 /* 11 Textmarker: Balken läuft Wort für Wort, Schrift springt um */
 .v-marker{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 10cqw;background:var(--papier);color:var(--grau)}
-.v-marker .v-rubrik{color:var(--grau);margin-bottom:2.4cqw}
+.v-marker .v-rubrik{color:var(--tinte);margin-bottom:2.4cqw}
 .v-marker p{margin:0;font-size:5.2cqw;font-weight:500;letter-spacing:-.04em;line-height:1.12}
 .v-marker mark{background:none;color:inherit}
 .v-marker mark .v-wort{display:inline;padding:.02em 0;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(color-mix(in srgb,var(--tinte) 82%,transparent),color-mix(in srgb,var(--tinte) 82%,transparent)) no-repeat 0 0/0 100%;transition:background-size calc(var(--dauer)*.6) var(--ease-weich),color 0s;transition-delay:calc(1s + var(--j)*.18s)}
 .an .v-marker mark .v-wort{background-size:100% 100%;color:var(--papier);transition-delay:calc(1s + var(--j)*.18s),calc(1.1s + var(--j)*.18s)}
 .v-marker.dunkel{background:var(--nacht);color:var(--nacht-grau)}
+.v-marker.dunkel .v-rubrik{color:var(--nacht-text)}
 .v-marker.dunkel mark .v-wort{background-image:linear-gradient(color-mix(in srgb,var(--nacht-text) 82%,transparent),color-mix(in srgb,var(--nacht-text) 82%,transparent))}
 .an .v-marker.dunkel mark .v-wort{color:var(--nacht)}
 
@@ -197,9 +200,9 @@
 .v-zitat-voll::before{content:"„";position:absolute;left:5cqw;top:6cqw;font:italic 24cqw/1 var(--schrift-kursiv);color:var(--rot)}
 .v-zitat-voll blockquote{margin:0;font:italic 5.6cqw/1.08 var(--schrift-kursiv);letter-spacing:-.01em;max-width:68cqw}
 .v-zitat-voll .v-strich{margin-top:3cqw}
-.v-zitat-voll .v-rubrik{margin-top:1.4cqw;color:var(--grau)}
+.v-zitat-voll .v-rubrik{margin-top:1.4cqw;color:var(--tinte)}
 .v-zitat-voll.dunkel{background:var(--nacht);color:var(--nacht-text)}
-.v-zitat-voll.dunkel .v-rubrik{color:var(--nacht-grau)}
+.v-zitat-voll.dunkel .v-rubrik{color:var(--nacht-text)}
 
 /* ===== 15 Browserfenster, ergänzt am 28.11.2026: Screenshot oder Screen Recording im flachen Fenster =====
    Im Fenster steht ein ganzseitiger Screenshot (img) oder ein Video in .v-inhalt. Ablauf (Scrollen, Bereich, Klick) steuert die Timeline. */
