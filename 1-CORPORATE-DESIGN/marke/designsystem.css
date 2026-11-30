@@ -99,9 +99,9 @@
 .v-fakt .v-zahl{font-size:5cqw;font-weight:500;letter-spacing:-.05em;line-height:1;margin:.6cqw 0}
 .v-fakt p{font-size:1.15cqw;line-height:1.4;margin:0;color:var(--nacht-grau)}
 
-/* 4 Ortsmarke: roter Punkt mit Ort und Koordinate */
+/* 4 Ortsmarke: roter Ortsmarker (Tropfen-Pin) mit Ort und Koordinate */
 .v-ort{position:absolute;left:5cqw;top:5cqw;display:flex;gap:1cqw;align-items:baseline}
-.v-ort i{width:.8cqw;height:.8cqw;border-radius:50%;background:var(--rot);flex:none;transform:scale(0);transition:transform var(--dauer) var(--ease)}
+.v-ort i{width:1.5cqw;height:2cqw;background:var(--rot);flex:none;-webkit-mask:var(--pin) center/contain no-repeat;mask:var(--pin) center/contain no-repeat;transform:scale(0);transform-origin:50% 100%;transition:transform var(--dauer) var(--ease);--pin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath fill-rule='evenodd' d='M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0zm0 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10z'/%3E%3C/svg%3E")}
 .an .v-ort i{transform:scale(1)}
 .v-ort b{display:block;font-size:1.9cqw;font-weight:500;letter-spacing:-.02em}
 
