@@ -214,7 +214,7 @@
 .v-abo .v-text{font-size:2.6cqw;font-weight:500;letter-spacing:-.03em;line-height:1.1}
 .v-abo .v-wort{white-space:pre;opacity:0;transform:translateY(.3em);transition:opacity var(--dauer) var(--ease),transform var(--dauer) var(--ease);transition-delay:calc(.3s + var(--i) * var(--versatz) * 8)}
 .an .v-abo .v-wort{opacity:1;transform:none}
-.v-abo-icons{display:flex;gap:.9cqw}
+.v-abo-icons{display:flex;gap:.9cqw;transform:translateY(-1cqw)} /* optisch auf Höhe der Schrift */
 .v-abo-icons i{position:relative;width:2.2cqw;height:2.2cqw}
 .v-abo-icons svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity var(--dauer) var(--ease),fill var(--dauer) var(--ease),stroke var(--dauer) var(--ease)}
 .an .v-abo-icons svg{opacity:1;stroke:var(--rot);transition-delay:calc(2s + var(--i) * .25s),0s,calc(2.8s + var(--i) * .4s)}
