@@ -73,13 +73,14 @@
    Die Bühne (.v-buehne) ist der Container; Klasse .an startet die Auftritte.
    Jeder Baustein ist unabhängig: einfach den Block löschen, wenn er nicht gebraucht wird. */
 
-.v-buehne{container-type:inline-size;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--nacht);color:var(--nacht-text);font-family:var(--schrift)}
+/* Video-Schrift: nie kleiner als 3cqw (11,7 px im Handy-Player, 58 px bei 1080p). Ausnahme: Adresszeile im Browserfenster. Seit 02.12.2026 */
+.v-buehne{container-type:inline-size;font-size:3cqw;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--nacht);color:var(--nacht-text);font-family:var(--schrift)}
 .v-buehne > img.v-bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;} /* Videos sind farbig: Bild unverändert */
 .v-buehne em{font-family:var(--schrift-kursiv);font-style:italic;font-weight:400;letter-spacing:-.01em}
 /* Rubrik im Video (nur Video, nicht Website): mind. 1,5cqw (29 px bei 1080p), Gewicht 500, volle Helligkeit.
    Nur auf eigener Fläche (Kapitel, Grafik, Textmarker, Vollbild-Zitat, Browserfenster), nie frei über dem Footage,
    nie in der Aufzählung, nie im Hochformat (9:16). Festgelegt 30.11.2026. */
-.v-rubrik{font-size:1.5cqw;font-weight:500;letter-spacing:var(--sperrung-rubrik);text-transform:uppercase}
+.v-rubrik{font-size:3cqw;font-weight:400;letter-spacing:var(--sperrung-rubrik);text-transform:uppercase}
 /* Grundauftritt: weich von unten einblenden; --i staffelt */
 .v-ein{opacity:0;transform:translateY(.8cqw);transition:opacity var(--dauer-lang) var(--ease),transform var(--dauer-lang) var(--ease);transition-delay:calc(var(--i,0) * var(--versatz) * 4)}
 .an .v-ein{opacity:1;transform:none}
@@ -90,8 +91,8 @@
 /* 1 Bauchbinde: Name und Rolle unten links */
 .v-bauchbinde{position:absolute;left:5cqw;bottom:6cqw}
 .v-bauchbinde .v-strich{width:3cqw;margin-bottom:1cqw}
-.v-bauchbinde .v-name{font-size:2.6cqw;font-weight:500;letter-spacing:-.03em;line-height:1}
-.v-bauchbinde .v-rolle{font-size:1.6cqw;margin-top:.4cqw}
+.v-bauchbinde .v-name{font-size:4cqw;font-weight:500;letter-spacing:-.03em;line-height:1}
+.v-bauchbinde .v-rolle{font-size:3cqw;margin-top:.4cqw}
 
 /* 2 Kapitelkarte: ganzes Bild, Papier */
 .v-kapitel{position:absolute;inset:0;background:var(--papier);color:var(--tinte);display:flex;flex-direction:column;justify-content:center;padding:0 8cqw}
@@ -99,14 +100,14 @@
 
 /* 3 Faktenkarte: Zahl mit Erklärung, rechts oben */
 .v-fakt{position:absolute;right:5cqw;top:5cqw;width:22cqw;padding:1.8cqw;background:var(--nacht-tief);border-radius:var(--radius)}
-.v-fakt .v-zahl{font-size:5cqw;font-weight:500;letter-spacing:-.05em;line-height:1;margin:.6cqw 0}
-.v-fakt p{font-size:1.15cqw;line-height:1.4;margin:0;color:var(--nacht-grau)}
+.v-fakt .v-zahl{font-size:6.5cqw;font-weight:500;letter-spacing:-.05em;line-height:1;margin:.6cqw 0}
+.v-fakt p{font-size:3cqw;line-height:1.4;margin:0;color:var(--nacht-grau)}
 
 /* 4 Ortsmarke: roter Ortsmarker (Tropfen-Pin) mit Ort und Koordinate */
 .v-ort{position:absolute;left:5cqw;top:5cqw;display:flex;gap:1cqw;align-items:baseline}
 .v-ort i{width:1.5cqw;height:2cqw;background:var(--rot);flex:none;-webkit-mask:var(--pin) center/contain no-repeat;mask:var(--pin) center/contain no-repeat;transform:scale(0);transform-origin:50% 100%;transition:transform var(--dauer) var(--ease);--pin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath fill-rule='evenodd' d='M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0zm0 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10z'/%3E%3C/svg%3E")}
 .an .v-ort i{transform:scale(1)}
-.v-ort b{display:block;font-size:1.9cqw;font-weight:500;letter-spacing:-.02em}
+.v-ort b{display:block;font-size:4cqw;font-weight:500;letter-spacing:-.02em}
 
 /* 5 Kernaussage: eine Headline groß über dem Bild, kursives Ende, ohne Namen (Zitate mit Namen: 14 Vollbild-Zitat) */
 .v-zitat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 12cqw;background:rgba(15,15,14,.72)}
@@ -114,7 +115,7 @@
 
 /* 6 Kapitelleiste: Fortschritt unten mit Kapitelnamen */
 .v-leiste{position:absolute;left:5cqw;right:5cqw;bottom:3.5cqw;display:flex;gap:.6cqw}
-.v-leiste div{flex:1;font-size:.8cqw;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.v-leiste div{flex:1;font-size:3cqw;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
 .v-leiste div::before{content:"";display:block;height:max(2px,.15cqw);background:var(--nacht-linie);margin-bottom:.6cqw}
 .v-leiste .jetzt{opacity:1}
 .v-leiste .jetzt::before{background:linear-gradient(var(--rot),var(--rot)) left/0% 100% no-repeat var(--nacht-linie);transition:background-size 3s linear}
@@ -126,28 +127,29 @@
 .hilfslinien .v-ende .v-platz{border:1px dashed var(--nacht-grau);color:var(--nacht-grau)} /* nur zur Ansicht im Designsystem */
 .v-ende .v-fuss{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:1cqw}
 .v-ende .v-fuss img{height:2cqw}
-.v-ende .v-fuss span{font-size:1.6cqw}
+.v-ende .v-fuss span{font-size:3cqw}
 
 /* 8 Vollbild-Grafik: Diagramm oder Erklärgrafik über das ganze Bild, Papier */
 .v-grafik{position:absolute;inset:0;background:var(--papier);color:var(--tinte);padding:6cqw 8cqw;display:grid;grid-template-columns:1fr 1.4fr;gap:6cqw;align-items:center}
 .v-grafik .v-titel{font-size:4.6cqw;font-weight:500;letter-spacing:var(--sperrung-eng);line-height:.98;margin:1cqw 0}
-.v-grafik p{font-size:1.3cqw;line-height:1.45;color:var(--grau);margin:0}
+.v-grafik p{font-size:3cqw;line-height:1.45;color:var(--grau);margin:0}
 .v-balken{display:grid;gap:1.6cqw}
-.v-balken div{display:grid;grid-template-columns:9cqw 1fr 5cqw;align-items:center;gap:1.2cqw;font-size:1.2cqw}
+.v-balken div{display:grid;grid-template-columns:11cqw 1fr 8cqw;align-items:center;gap:1.2cqw;font-size:3cqw}
+.v-balken div > *{white-space:nowrap}
 .v-balken s{height:2.2cqw;background:var(--tinte);transform:scaleX(0);transform-origin:left;transition:transform var(--dauer-szene) var(--ease);transition-delay:calc(.3s + var(--i,0) * var(--versatz) * 4);width:var(--w)}
 .an .v-balken s{transform:scaleX(1)}
-.v-balken b{font-weight:500;font-size:1.6cqw;letter-spacing:-.03em}
+.v-balken b{font-weight:500;font-size:3cqw;letter-spacing:-.03em}
 .v-balken .hervor s{box-shadow:inset 0 calc(-1 * max(2px,.25cqw)) 0 var(--rot)} /* Hervorhebung nur als rote Kante */
-.v-grafik .v-quelle{grid-column:1/-1;font-size:.8cqw;color:var(--grau);letter-spacing:.08em;text-transform:uppercase}
+.v-grafik .v-quelle{grid-column:1/-1;font-size:3cqw;color:var(--grau);letter-spacing:.08em;text-transform:uppercase}
 
 /* 9 Aufzählung links: Punkte kommen nacheinander, je eine dunkle Karte */
-.v-liste{position:absolute;left:5cqw;top:50%;transform:translateY(-50%);display:grid;gap:.8cqw;width:26cqw}
+.v-liste{position:absolute;left:5cqw;top:50%;transform:translateY(-50%);display:grid;gap:.8cqw;width:34cqw}
 /* Freistehende Schrift über dem Bild (Dachzeile, Rubrik): je nach Hintergrund dunkel oder hell.
    kontrast(el, quelle) aus designsystem.js misst das Bild dahinter und setzt die Klasse selbst. */
 .v-auf-hell{color:var(--tinte)!important}
 .v-auf-dunkel{color:var(--nacht-text)!important}
-.v-liste div{display:flex;gap:1.2cqw;align-items:baseline;background:var(--nacht-tief);padding:1.1cqw 1.4cqw;border-radius:var(--radius);font-size:1.6cqw;font-weight:500;letter-spacing:-.02em}
-.v-liste div b{font-weight:400;font-size:1cqw;color:var(--rot);letter-spacing:.08em}
+.v-liste div{display:flex;gap:1.2cqw;align-items:baseline;background:var(--nacht-tief);padding:1.1cqw 1.4cqw;border-radius:var(--radius);font-size:3cqw;font-weight:500;letter-spacing:-.02em}
+.v-liste div b{font-weight:400;font-size:3cqw;color:var(--rot);letter-spacing:.08em}
 
 /* ===== Einblendungen 10 bis 14, ergänzt am 28.11.2026: Untertitel, Textmarker, Vergleich, drei Karten, Vollbild-Zitat ===== */
 /* Wörter einzeln: designsystem.html (oder HyperFrames) setzt je Wort <span class="v-wort" style="--i:n;--j:n">; Klasse .teilen markiert, was zerlegt wird */
@@ -175,7 +177,7 @@
 .v-vergleich{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:3cqw;padding:6cqw;background:var(--papier);color:var(--tinte)}
 .v-vergleich > div{border:1px solid var(--linie);background:var(--papier-tief);border-radius:var(--radius);padding:3.5cqw;display:flex;flex-direction:column;gap:1.6cqw}
 .v-vergleich .v-kopf{margin:0;font-size:4.2cqw;font-weight:500;letter-spacing:-.04em;line-height:1}
-.v-vergleich p{margin:0;font-size:1.7cqw;color:var(--grau);line-height:1.35}
+.v-vergleich p{margin:0;font-size:3cqw;color:var(--grau);line-height:1.35}
 .v-vergleich svg{width:12cqw;height:12cqw;margin-top:auto;stroke:currentColor;fill:none;stroke-width:1.6}
 .v-vergleich.dunkel{background:var(--nacht);color:var(--nacht-text)}
 .v-vergleich.dunkel > div{background:var(--nacht-tief);border-color:var(--nacht-linie)}
@@ -188,8 +190,8 @@
 .v-fokus{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw;padding:9cqw 5cqw;background:var(--papier);color:var(--tinte)}
 .v-fokus > div{border:1px solid var(--linie);background:var(--papier-tief);border-radius:var(--radius);padding:3cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:1cqw;color:var(--grau);transition:opacity var(--dauer-lang) var(--ease) calc(var(--i,0)*var(--versatz)*4),transform var(--dauer-lang) var(--ease) calc(var(--i,0)*var(--versatz)*4),color var(--dauer) var(--ease),box-shadow var(--dauer) var(--ease)}
 .v-fokus .v-rubrik{color:inherit}
-.v-fokus .v-kopf{margin:0;font-size:3cqw;font-weight:500;letter-spacing:-.04em;line-height:1.05}
-.v-fokus p{margin:0;font-size:1.5cqw}
+.v-fokus .v-kopf{margin:0;font-size:4.2cqw;font-weight:500;letter-spacing:-.04em;line-height:1.05}
+.v-fokus p{margin:0;font-size:3cqw}
 .v-fokus > .jetzt{color:var(--tinte);box-shadow:inset 0 0 0 2px var(--rot)} /* Rahmen, kein Schatten */
 .v-fokus.dunkel{background:var(--nacht)}
 .v-fokus.dunkel > div{background:var(--nacht-tief);border-color:var(--nacht-linie);color:var(--nacht-grau)}
@@ -211,7 +213,7 @@
   opacity:0;transform:translateY(.8cqw);transition:opacity var(--dauer) var(--ease),transform var(--dauer) var(--ease)}
 .an .v-abo{opacity:1;transform:none}
 .v-abo.dunkel{background:var(--nacht);color:var(--nacht-text);background-image:var(--korn-hell)}
-.v-abo .v-text{font-size:2.6cqw;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.v-abo .v-text{font-size:3cqw;font-weight:500;letter-spacing:-.03em;line-height:1.1}
 .v-abo .v-wort{white-space:pre;opacity:0;transform:translateY(.3em);transition:opacity var(--dauer) var(--ease),transform var(--dauer) var(--ease);transition-delay:calc(.3s + var(--i) * var(--versatz) * 8)}
 .an .v-abo .v-wort{opacity:1;transform:none}
 .v-abo-icons{display:flex;gap:.9cqw;transform:translateY(-1cqw)} /* optisch auf Höhe der Schrift */
