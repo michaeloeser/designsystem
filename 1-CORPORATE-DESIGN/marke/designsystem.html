@@ -114,6 +114,12 @@
   </section>
 
   <section>
+    <p class="rubrik">Icons</p>
+    <div style="display:flex;gap:28px;align-items:center;margin:16px 0"><svg class="icon" viewBox="0 0 256 256" style="width:32px;height:32px"><line x1="40" y1="128" x2="216" y2="128"/><polyline points="144 56 216 128 144 200"/></svg><svg class="icon" viewBox="0 0 256 256" style="width:32px;height:32px"><line x1="40" y1="128" x2="216" y2="128"/><line x1="128" y1="40" x2="128" y2="216"/></svg><svg class="icon" viewBox="0 0 256 256" style="width:32px;height:32px"><polyline points="40 144 96 200 224 72"/></svg><svg class="icon" viewBox="0 0 256 256" style="width:32px;height:32px"><line x1="200" y1="56" x2="56" y2="200"/><line x1="200" y1="200" x2="56" y2="56"/></svg></div>
+    <p class="klein">Nur Phosphor (phosphoricons.com, MIT-Lizenz), nie mit anderen Sets mischen. Immer als Linie, nie gefüllt oder Duotone. Website: Stärke Light, Video: Regular. Farbe folgt dem Text (currentColor), Rot nur als einzelner Akzent. Größen Web 14, 20, 24 px. Keine Kreise oder Kacheln hinter Icons. SVG von phosphoricons.com laden und mit class="icon" einsetzen.</p>
+  </section>
+
+  <section>
     <p class="rubrik">Bewegung</p>
     <div class="buehne" id="buehne">
       <p class="titel"></p>
@@ -231,6 +237,10 @@
       <div class="v-ein" style="--i:1"><span class="v-rubrik">Vorher</span><div class="v-kopf">Der <em>Knipser</em></div><p>Drückt ab, wenn es passt.</p><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-2h5L16 7"/></svg></div>
       <div class="v-ein" style="--i:4"><span class="v-rubrik">Nachher</span><div class="v-kopf">Der <em>Fotograf</em></div><p>Wartet, bis das Licht stimmt.</p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div>
     </div></div><figcaption>12 Vergleich dunkel</figcaption></figure>
+    <figure><div class="v-buehne"><div class="v-gross">
+      <span class="v-rubrik v-ein">Vorher und nachher</span><div class="v-kopf v-pixel" style="--i:1">Ohne <em>Licht</em></div>
+      <div class="v-rahmen v-ein" style="--i:3"><img src="referenz-hintergrund.webp" alt=""></div>
+    </div></div><figcaption>Großes Bild: Sprecher oder Screen im Rahmen, statt Vollbild oder kleinem Bild-im-Bild</figcaption></figure>
     <figure><div class="v-buehne"><div class="v-fokus">
       <div class="v-ein" style="--i:1"><span class="v-rubrik">01</span><div class="v-kopf">Was man sieht</div><p>das Motiv</p></div>
       <div class="v-ein jetzt" style="--i:3"><span class="v-rubrik">02</span><div class="v-kopf">Wie das <em>Licht</em> fällt</div><p>der eigentliche Grund</p></div>
@@ -266,7 +276,7 @@
 
   <section>
     <p class="rubrik">Websites und Screen Recordings</p>
-    <p class="klein" style="margin-top:0">15 Browserfenster: flach, mit Adresszeile und Dachzeile, hell oder mit <code>.dunkel</code> dunkel. Im Fenster steht ein ganzseitiger Screenshot oder ein Screen Recording. Abläufe: langsam scrollen, Bereich rot markieren und heranholen, Klick mit Zeiger und rotem Ring, Handyrahmen, kleines Fenster neben dir.</p>
+    <p class="klein" style="margin-top:0">15 Browserfenster: flach, mit Adresszeile und Dachzeile; das Fenster bleibt immer hell, <code>.dunkel</code> färbt nur den Grund. Im Fenster steht ein ganzseitiger Screenshot oder ein Screen Recording. Abläufe: langsam scrollen, Bereich rot markieren und heranholen, Klick mit Zeiger und rotem Ring, Handyrahmen, kleines Fenster neben dir.</p>
     <div class="v-raster">
       <figure><div class="v-buehne" data-ablauf="scroll"><div class="v-web">
         <span class="v-rubrik v-ein">— Meine Website</span>
@@ -321,7 +331,7 @@
       <figure><div class="v-buehne" data-ablauf="scroll"><img class="v-bild" src="referenz-hintergrund.webp" alt="">
         <div class="v-fenster klein"><div class="v-kopf-leiste"><i></i><i></i><i></i><span class="v-adresse">michaeloeser.com</span></div>
           <div class="v-seite"><div class="v-inhalt"><img src="beispiel-website.jpg" alt=""></div></div></div>
-      </div><figcaption>15e Neben dir: kleines Fenster auf der freien Bildseite (Fenster folgt dem Grundton des Films)</figcaption></figure>
+      </div><figcaption>15e Neben dir: kleines Fenster auf der freien Bildseite (Fenster immer hell)</figcaption></figure>
     </div>
     <button type="button" class="v-nochmal">Alle nochmal abspielen</button>
   </section>
@@ -334,8 +344,15 @@
       <li>Formate: 16:9 für Film, 3:2 für Fotos, 9:16 für Reels.</li>
       <li>Logo am Ende oder klein in einer Ecke, mit Abstand zum Rand.</li>
       <li>Flach: keine Schatten, keine Verläufe, keine Glanzeffekte.</li>
-      <li>Keine Schrift im Video kleiner als 3cqw (11,7 px im Handy-Player, 58 px bei 1080p); einzige Ausnahme ist die Adresszeile im Browserfenster.</li>
-      <li>Rubriken im Video 3cqw, Gewicht 400, volle Helligkeit und nur auf eigener Fläche; nicht frei über dem Bild, nicht in der Aufzählung, nicht im Hochformat.</li>
+      <li>Keine Schrift im Video kleiner als 3cqw (11,7 px im Handy-Player, 58 px bei 1080p); Ausnahmen: Adresszeile im Browserfenster, Dachzeilen und Listenziffern.</li>
+      <li>Dachzeilen (Rubriken) im Video 2,2cqw (auf der Kapitelkarte 2,4cqw), Gewicht 400, normale Sperrung, volle Helligkeit und nur auf eigener Fläche; nicht frei über dem Bild, nicht im Hochformat.</li>
+      <li>Rote Listenziffern 2,1cqw, kleiner als der Listentext.</li>
+      <li>Textblöcke im Video mit Zeilenabstand 1,15.</li>
+      <li>Kapitelkarte im Video hell, etwa 2,5 s stehend ohne Sprache und ohne Ton; sie blendet 0,3 s in der Sprechpause über dem laufenden Bild ein.</li>
+      <li>Roter Rahmen (<code>.v-bereich</code>) kräftig (4 px bei 1080p), genau um das Element gemessen, ohne Ton; danach ruhig auf das Detail heranfahren, direkt zum nächsten Detail weiter statt zurück. Bei vielen Rahmen kurz hintereinander kein Zoom.</li>
+      <li>Browserfenster bleiben hell, auch im dunklen Film.</li>
+      <li>Durchstreichen dick (<code>.v-durch</code>), der Strich zieht sich von links auf.</li>
+      <li>Überschrift wie gesprochen setzen: sagt der Sprecher einen Satz als Ganzes, steht er ganz in einer Schrift (nicht halb Sans, halb Serife).</li>
     </ul>
   </section>
 </main>
