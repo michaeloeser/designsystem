@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Video-Layouts · Designsystem</title>
+<link rel="stylesheet" href="designsystem.css">
+<style>
+  body { margin:0; background:var(--papier); color:var(--tinte); font-family:var(--schrift); }
+  main { max-width:1200px; margin:0 auto; padding:64px 32px; }
+  h1 { font-size:56px; font-weight:500; letter-spacing:var(--sperrung-eng); margin:0 0 8px; }
+  h1 em { font-family:var(--schrift-kursiv); font-weight:400; }
+  h2 { font-size:24px; font-weight:500; margin:56px 0 0; }
+  .rubrik { font-size:12px; letter-spacing:var(--sperrung-rubrik); text-transform:uppercase; color:var(--grau); }
+  .lead { color:var(--grau); max-width:680px; line-height:1.5; }
+  table { border-collapse:collapse; margin-top:20px; font-size:15px; width:100%; }
+  td, th { text-align:left; padding:10px 14px 10px 0; border-bottom:1px solid var(--linie); vertical-align:top; }
+  th { font-weight:500; color:var(--grau); font-size:12px; letter-spacing:var(--sperrung-rubrik); text-transform:uppercase; }
+  .raster { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:40px 32px; margin-top:28px; }
+  figure { margin:0; }
+  figcaption { margin-top:14px; font-size:15px; line-height:1.45; }
+  figcaption b { display:block; font-weight:500; margin-bottom:4px; }
+  figcaption span { color:var(--grau); }
+  .neu { color:var(--rot); font-size:11px; letter-spacing:var(--sperrung-rubrik); margin-left:6px; }
+
+  /* Bühne 16:9, alle Maße in cqw wie in den Kompositionen */
+  .b { position:relative; aspect-ratio:16/9; background:var(--nacht); border-radius:var(--radius); overflow:hidden;
+       container-type:inline-size; color:var(--nacht-text); }
+  .b.hoch { aspect-ratio:9/16; max-width:240px; }
+  /* Sprecher: Standbild aus dem Studio (KI-Slop-Video) */
+  .p { position:absolute; background:url(sprecher-studio.jpg) 46% center/cover; border-radius:1cqw; overflow:hidden; }
+  .p.voll { inset:0; border-radius:0; }
+  .p.f11 { aspect-ratio:1; }
+  .k { position:absolute; font-size:1.8cqw; }
+  .t { position:absolute; font-size:4.2cqw; font-weight:500; letter-spacing:-.04em; line-height:1; white-space:nowrap; }
+  .t em { font-family:var(--schrift-kursiv); font-weight:400; }
+  .g { position:absolute; border:1px solid var(--nacht-linie); border-radius:1cqw; background:var(--nacht-tief); }
+  .fenster { position:absolute; background:var(--papier) url(beispiel-website.jpg) top/100% auto no-repeat; border-radius:1cqw;
+             border-top:2.2cqw solid var(--papier-tief); }
+  .strich { position:absolute; height:.5cqw; background:var(--rot); }
+  .kachel { position:absolute; width:4.6cqw; aspect-ratio:1; border-radius:.8cqw; background:var(--nacht-linie);
+            display:grid; place-items:center; font-weight:600; font-size:2.4cqw; color:var(--nacht-grau); }
+  .kachel.an { background:var(--nacht-text); color:var(--tinte); box-shadow:0 .5cqw 0 var(--rot); }
+  .achse { position:absolute; border-left:.25cqw solid var(--nacht-grau); border-bottom:.25cqw solid var(--nacht-grau); }
+  .u { position:absolute; z-index:5; text-align:center;
+       font-size:5.2cqw; font-weight:500; letter-spacing:-.03em; line-height:1.15; white-space:nowrap; color:var(--nacht-text); }
+  .u em { font-family:var(--schrift-kursiv); font-weight:400; }
+  svg.kurve { position:absolute; overflow:visible; }
+  .ds-nav{display:flex;gap:24px;font-size:14px;margin:0 0 56px;border-bottom:1px solid var(--linie);padding-bottom:16px}
+  .ds-nav a{color:var(--grau);text-decoration:none}.ds-nav a.an{color:var(--tinte);font-weight:500}.ds-nav a:hover{color:var(--tinte)}
+</style>
+</head>
+<body>
+<main>
+  <nav class="ds-nav"><a href="designsystem.html">Grundlagen</a><a href="website.html">Website</a><a href="video-bausteine.html">Video-Bausteine</a><a href="layouts.html" class="an">Video-Layouts</a></nav>
+  <div class="rubrik">Designsystem · Video</div>
+  <h1>Layouts mit <em>Sprecher.</em></h1>
+  <p class="lead">Wo der Sprecher steht und was daneben Platz hat. Farben, Schrift und Radius aus <code>designsystem.css</code>, die Bausteine (Liste, Balken, Fenster …) in <a class="textlink" href="video-bausteine.html">Video-Bausteine</a>. Maße in cqw, also Prozent der Bildbreite.</p>
+
+  <h2>Feste Formate für den Sprecher</h2>
+  <table>
+    <tr><th>Format</th><th>Seitenverhältnis</th><th>Größe und Lage</th><th>Wofür</th></tr>
+    <tr><td>Vollbild</td><td>16:9</td><td>ganzes Bild</td><td>Einstieg, reines Sprechen</td></tr>
+    <tr><td>Groß im Rahmen</td><td>16:9 (Rahmen füllt)</td><td>Rand 13 cqw seitlich, 9 oben, 5 unten</td><td>Kapitelanfang mit Titel</td></tr>
+    <tr><td>Geteilt</td><td>1:1 (quadratisch)</td><td>42 cqw breit, senkrecht mittig, 5 cqw vom Rand, links oder rechts</td><td>Erklärteile mit Grafik daneben</td></tr>
+    <tr><td>Klein</td><td>1:1 (quadratisch)</td><td>22 cqw breit, 5 cqw von links und unten</td><td>lange Einblendungen (Website, Screenshot)</td></tr>
+    <tr><td>Short</td><td>9:16</td><td>untere Hälfte, Untertitel zwischen Textfeld und dir</td><td>Shorts und Reels</td></tr>
+  </table>
+  <p class="lead" style="margin-top:12px">Kein Hochformat im Querformat-Video. Geteilt, Klein und Tutorial immer quadratisch. Ecken immer 1 cqw.</p>
+
+  <h2>Layouts</h2>
+  <div class="raster">
+
+    <figure>
+      <div class="b"><div class="p voll"></div></div>
+      <figcaption><b>1 · Vollbild</b><span>Einstieg und alles, was nur gesagt wird.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="b">
+        <div class="k" style="left:5cqw;top:3.5cqw">DIE NEBENWIRKUNG</div>
+        <div class="t" style="left:50%;top:9cqw;transform:translateX(-50%)">Die Jagd auf <em>Slop.</em></div>
+        <div class="p" style="left:13cqw;right:13cqw;top:15cqw;bottom:5cqw;border-radius:var(--radius)"></div>
+      </div>
+      <figcaption><b>2 · Groß im Rahmen</b><span>Kapitelzeile oben links, Titel mittig mit kursivem Akzent, Sprecher oder Screen groß darunter. Wie im KI-Slop-Video. Im Code: <code>.v-gross</code> mit <code>.v-rubrik</code>, <code>.v-kopf</code>, <code>.v-rahmen</code>.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="b">
+        <div class="p f11" style="left:5cqw;top:50%;width:42cqw;transform:translateY(-50%)"></div>
+        <div class="kachel" style="left:58cqw;top:6cqw">1</div>
+        <div class="kachel an" style="left:65.5cqw;top:6cqw">2</div>
+        <div class="kachel" style="left:73cqw;top:6cqw">3</div>
+        <div class="t" style="left:53cqw;top:15cqw;font-size:3.4cqw">Selbst nicht <em>ganz</em> verstanden</div>
+        <div class="achse" style="left:54cqw;top:23cqw;width:38cqw;height:26cqw"></div>
+        <svg class="kurve" style="left:54cqw;top:23cqw;width:38cqw;height:26cqw" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M0 92 C40 88 70 75 88 60" fill="none" stroke="var(--rot)" vector-effect="non-scaling-stroke" style="stroke-width:3"/>
+        </svg>
+      </div>
+      <figcaption><b>3 · Geteilt: Sprecher links, Grafik rechts</b><span class="neu">neu</span><br><span>Überschrift, Schritt-Kacheln, Diagramm oder Liste auf der freien Seite.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="b">
+        <div class="p f11" style="right:5cqw;top:50%;width:42cqw;transform:translateY(-50%)"></div>
+        <div class="t" style="left:5cqw;top:12cqw;font-size:3.4cqw">Drei <em>Gründe</em></div>
+        <div class="strich" style="left:5cqw;top:17cqw;width:6cqw"></div>
+        <div class="g" style="left:5cqw;top:21cqw;width:40cqw;height:6.5cqw"></div>
+        <div class="g" style="left:5cqw;top:29.5cqw;width:40cqw;height:6.5cqw"></div>
+        <div class="g" style="left:5cqw;top:38cqw;width:40cqw;height:6.5cqw"></div>
+      </div>
+      <figcaption><b>3b · Geteilt, gespiegelt</b><span class="neu">neu</span><br><span>Sprecher rechts. Seite wechseln für Abwechslung oder passend zur Blickrichtung.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="b">
+        <div class="fenster" style="right:4cqw;top:8.8cqw;width:64cqw;height:40cqw"></div>
+        <div class="p f11" style="left:5cqw;bottom:5cqw;width:22cqw"></div>
+      </div>
+      <figcaption><b>4 · Klein + Einblendung</b><span>Bei längeren Einblendungen fährt der Sprecher klein nach unten links (quadratisch), die Einblendung nimmt den Rest.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="b">
+        <div class="fenster" style="left:4cqw;right:4cqw;top:4cqw;bottom:4cqw"></div>
+        <div class="p f11" style="right:5cqw;bottom:5cqw;width:22cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.35)"></div>
+      </div>
+      <figcaption><b>5 · Tutorial</b><span style="color:var(--grau)"> (noch nicht gebaut)</span><br><span>Bildschirm als Fläche, Sprecher klein unten rechts im selben Format wie 4.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="b hoch">
+        <img src="../logo/final/logo-weiss.svg" alt="" style="position:absolute;left:8.3cqw;top:24.1cqw;height:3.7cqw">
+        <div class="g" style="left:8.3cqw;top:31.5cqw;width:83.3cqw;height:30.6cqw"></div>
+        <div class="u" style="left:8.3cqw;top:63.1cqw;width:83.3cqw">Das ist der <em>Untertitel</em></div>
+        <div class="p" style="left:9.7cqw;top:73.1cqw;width:80.6cqw;aspect-ratio:1;border-radius:var(--radius)"></div>
+      </div>
+      <figcaption><b>6 · Short „geteilt“ (9:16)</b><span>Wie in den KI-Slop-Reels (1080 × 1920): Logo, darunter Textfeld für Grafik oder Kernaussage (y 340–670), Untertitel als ganze Phrase direkt darunter (y 682–752, 56 px, ohne Fläche, das gesprochene Wort kursiv in Instrument Serif), unten du quadratisch 870 px (y 790–1660).</span></figcaption>
+    </figure>
+
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website · Designsystem Michael Oeser</title>
+<link rel="icon" href="../../1-WEBSITE/public_html/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../1-WEBSITE/public_html/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../1-WEBSITE/public_html/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="designsystem.css">
+<script src="designsystem.js"></script>
+<style>
+  body{margin:0;background:var(--papier);color:var(--tinte);font:400 16px/1.6 var(--schrift)}
+  main{max-width:1100px;margin:0 auto;padding:48px clamp(16px,4vw,48px) 96px}
+  h1{font-weight:500;font-size:clamp(44px,7vw,96px);line-height:.95;letter-spacing:var(--sperrung-eng);margin:0 0 72px}
+  em{font-family:var(--schrift-kursiv);font-style:italic;font-weight:400;letter-spacing:-.01em}
+  section{border-top:1px solid var(--linie);padding:32px 0 56px}
+  .rubrik{font-size:12px;letter-spacing:var(--sperrung-rubrik);text-transform:uppercase;color:var(--grau);margin:0 0 24px;display:flex;align-items:center;gap:12px}
+  .rubrik::before{content:"";width:36px;height:1px;background:currentColor}
+  .raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .logo{padding:40px 24px;display:grid;place-items:center;border-radius:var(--radius)}
+  .logo img{max-width:100%;height:40px}
+  .logo.zeichen img{height:56px}
+  .hell{background:var(--papier-tief)} .dunkel{background:var(--nacht)}
+  .farbe div{height:96px;border-radius:var(--radius);border:1px solid var(--linie)}
+  .farbe p{margin:8px 0 0;font-size:13px;line-height:1.4} .farbe code{color:var(--grau)}
+  .titel{font-weight:500;font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:var(--sperrung-eng);margin:0 0 16px}
+  .klein{color:var(--grau);font-size:14px;max-width:40em}
+  .buehne{background:var(--nacht);color:var(--nacht-text);border-radius:var(--radius);aspect-ratio:16/9;display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
+  .buehne .titel span{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity var(--dauer-lang) var(--ease),transform var(--dauer-lang) var(--ease);transition-delay:calc(var(--i) * var(--versatz) * 3)}
+  .buehne.an .titel span{opacity:1;transform:none}
+  .buehne img{position:absolute;right:24px;bottom:20px;height:22px;opacity:0;transition:opacity var(--dauer) var(--ease) 1s}
+  .buehne.an img{opacity:1}
+  button{font:500 14px var(--schrift);height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--tinte);color:var(--papier);cursor:pointer;margin-top:16px}
+  button:focus-visible{outline:2px solid var(--rot);outline-offset:3px}
+  ul{padding-left:1.1em;margin:0} li{margin:0 0 6px}
+  table{border-collapse:collapse;font-size:14px;width:100%} td{border-top:1px solid var(--linie);padding:8px 12px 8px 0;vertical-align:top} td:first-child{white-space:nowrap}
+  .schriften{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin:24px 0 8px}
+  .schriften > div{border:1px solid var(--linie);border-radius:var(--radius);padding:24px}
+  .probe{font-size:56px;line-height:1;letter-spacing:-.03em;margin:0 0 8px}
+  .groessen{margin-top:16px} .groessen td:first-child{white-space:normal;padding-right:24px} .groessen td:last-child{color:var(--grau);width:40%}
+  .knopf-probe{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:32px 24px;border-radius:var(--radius)}
+  .v-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:24px}
+  figure{margin:0} figcaption{font-size:13px;color:var(--grau);margin-top:8px}
+  .v-buehne{border-radius:var(--radius)}
+  .zurueck, .zurueck *, .zurueck *::before{transition:none!important}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;background-image:var(--korn);opacity:var(--korn-staerke);mix-blend-mode:multiply}
+  @media (prefers-reduced-motion:reduce){.buehne *{transition:none!important}}
+  .ds-nav{display:flex;gap:24px;font-size:14px;margin:0 0 56px;border-bottom:1px solid var(--linie);padding-bottom:16px}
+  .ds-nav a{color:var(--grau);text-decoration:none}.ds-nav a.an{color:var(--tinte);font-weight:500}.ds-nav a:hover{color:var(--tinte)}
+</style>
+</head>
+<body>
+<main>
+  <nav class="ds-nav"><a href="designsystem.html">Grundlagen</a><a href="website.html" class="an">Website</a><a href="video-bausteine.html">Video-Bausteine</a><a href="layouts.html">Video-Layouts</a></nav>
+  <h1>Website <em>Bausteine</em></h1>
+
+  <section>
+    <p class="rubrik">Buttons</p>
+    <div class="raster schriften">
+      <div class="knopf-probe hell">
+        <a class="knopf voll gross" href="#">Projekt anfragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="knopf voll" href="#">Kontakt</a>
+        <a class="knopf" href="#">Alle Arbeiten</a>
+        <a class="textlink" href="#">Zum Journal <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <div class="knopf-probe dunkel">
+        <a class="knopf voll gross" href="#">Projekt anfragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="knopf voll" href="#">Kontakt</a>
+        <a class="knopf" href="#">Alle Arbeiten</a>
+        <a class="textlink" href="#">Zum Journal <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+    <table class="groessen">
+      <tr><td><code>.knopf.voll.gross</code></td><td>Hauptaktion, einmal pro Abschnitt · 48 px hoch · gefüllt in Tinte</td></tr>
+      <tr><td><code>.knopf.voll</code></td><td>Aktion in Kopfzeile und Menü · 40 px · gefüllt</td></tr>
+      <tr><td><code>.knopf</code></td><td>Nebenaktion · 40 px · 1-px-Haarlinie, beim Überfahren in Tinte</td></tr>
+      <tr><td><code>.textlink</code></td><td>Weiterlesen, Links im Text · 15 px · Unterstrich als Haarlinie</td></tr>
+    </table>
+    <p class="klein">Immer Pille (voll gerundet), Geist 500, 14 px, flach ohne Schatten. Pfeil-Icon 14 px rechts. Beim Klicken kurz auf 97 % gedrückt. Fokus: 2 px Ring in Rot, das ist der einzige rote Anteil. Auf dunklem Grund kehren sich Tinte und Papier um.</p>
+  </section>
+</main>
+</body>
+</html>

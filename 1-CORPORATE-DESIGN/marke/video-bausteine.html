@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video-Bausteine · Designsystem Michael Oeser</title>
+<link rel="icon" href="../../1-WEBSITE/public_html/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../1-WEBSITE/public_html/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../1-WEBSITE/public_html/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="designsystem.css">
+<script src="designsystem.js"></script>
+<style>
+  body{margin:0;background:var(--papier);color:var(--tinte);font:400 16px/1.6 var(--schrift)}
+  main{max-width:1100px;margin:0 auto;padding:48px clamp(16px,4vw,48px) 96px}
+  h1{font-weight:500;font-size:clamp(44px,7vw,96px);line-height:.95;letter-spacing:var(--sperrung-eng);margin:0 0 72px}
+  em{font-family:var(--schrift-kursiv);font-style:italic;font-weight:400;letter-spacing:-.01em}
+  section{border-top:1px solid var(--linie);padding:32px 0 56px}
+  .rubrik{font-size:12px;letter-spacing:var(--sperrung-rubrik);text-transform:uppercase;color:var(--grau);margin:0 0 24px;display:flex;align-items:center;gap:12px}
+  .rubrik::before{content:"";width:36px;height:1px;background:currentColor}
+  .raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .logo{padding:40px 24px;display:grid;place-items:center;border-radius:var(--radius)}
+  .logo img{max-width:100%;height:40px}
+  .logo.zeichen img{height:56px}
+  .hell{background:var(--papier-tief)} .dunkel{background:var(--nacht)}
+  .farbe div{height:96px;border-radius:var(--radius);border:1px solid var(--linie)}
+  .farbe p{margin:8px 0 0;font-size:13px;line-height:1.4} .farbe code{color:var(--grau)}
+  .titel{font-weight:500;font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:var(--sperrung-eng);margin:0 0 16px}
+  .klein{color:var(--grau);font-size:14px;max-width:40em}
+  .buehne{background:var(--nacht);color:var(--nacht-text);border-radius:var(--radius);aspect-ratio:16/9;display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
+  .buehne .titel span{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity var(--dauer-lang) var(--ease),transform var(--dauer-lang) var(--ease);transition-delay:calc(var(--i) * var(--versatz) * 3)}
+  .buehne.an .titel span{opacity:1;transform:none}
+  .buehne img{position:absolute;right:24px;bottom:20px;height:22px;opacity:0;transition:opacity var(--dauer) var(--ease) 1s}
+  .buehne.an img{opacity:1}
+  button{font:500 14px var(--schrift);height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--tinte);color:var(--papier);cursor:pointer;margin-top:16px}
+  button:focus-visible{outline:2px solid var(--rot);outline-offset:3px}
+  ul{padding-left:1.1em;margin:0} li{margin:0 0 6px}
+  table{border-collapse:collapse;font-size:14px;width:100%} td{border-top:1px solid var(--linie);padding:8px 12px 8px 0;vertical-align:top} td:first-child{white-space:nowrap}
+  .schriften{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin:24px 0 8px}
+  .schriften > div{border:1px solid var(--linie);border-radius:var(--radius);padding:24px}
+  .probe{font-size:56px;line-height:1;letter-spacing:-.03em;margin:0 0 8px}
+  .groessen{margin-top:16px} .groessen td:first-child{white-space:normal;padding-right:24px} .groessen td:last-child{color:var(--grau);width:40%}
+  .knopf-probe{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:32px 24px;border-radius:var(--radius)}
+  .v-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:24px}
+  figure{margin:0} figcaption{font-size:13px;color:var(--grau);margin-top:8px}
+  .v-buehne{border-radius:var(--radius)}
+  .zurueck, .zurueck *, .zurueck *::before{transition:none!important}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;background-image:var(--korn);opacity:var(--korn-staerke);mix-blend-mode:multiply}
+  @media (prefers-reduced-motion:reduce){.buehne *{transition:none!important}}
+  .ds-nav{display:flex;gap:24px;font-size:14px;margin:0 0 56px;border-bottom:1px solid var(--linie);padding-bottom:16px}
+  .ds-nav a{color:var(--grau);text-decoration:none}.ds-nav a.an{color:var(--tinte);font-weight:500}.ds-nav a:hover{color:var(--tinte)}
+</style>
+</head>
+<body>
+<main>
+  <nav class="ds-nav"><a href="designsystem.html">Grundlagen</a><a href="website.html">Website</a><a href="video-bausteine.html" class="an">Video-Bausteine</a><a href="layouts.html">Video-Layouts</a></nav>
+  <h1>Video <em>Bausteine</em></h1>
+
+  <section>
+    <p class="rubrik">Video-Bausteine (Vorschläge)</p>
+    <p class="klein" style="margin-top:0">Für YouTube und Reels. Alles skaliert mit der Bildbreite. Bausteine, die du nicht willst, löschst du in <code>designsystem.css</code> und hier.</p>
+    <div class="v-raster">
+      <figure><div class="v-buehne"><img class="v-bild" src="sprecher-studio.jpg" alt="">
+        <div class="v-bauchbinde"><span class="v-strich"></span><div class="v-name v-pixel" style="--i:1">Michael Oeser</div><div class="v-rolle v-ein" style="--i:2"><em>Fotograf und Filmemacher</em></div></div>
+      </div><figcaption>1 Bauchbinde (Lower Third): Name und Rolle</figcaption></figure>
+
+
+      <figure><div class="v-buehne"><img class="v-bild" src="sprecher-studio.jpg" alt="">
+        <div class="v-fakt v-ein"><span class="v-strich"></span><div class="v-zahl v-pixel">1/250 s</div><p>Verschlusszeit, damit die Bewegung scharf bleibt.</p></div>
+      </div><figcaption>3 Faktenkarte: Zahl, Einstellung, Hinweis</figcaption></figure>
+
+      <figure><div class="v-buehne"><img class="v-bild" src="sprecher-studio.jpg" alt="">
+        <div class="v-ort"><i></i><div class="v-ein"><b>Wetter-Mellnau</b><span class="v-rubrik">Hessen · 50.90° N 8.80° O</span></div></div>
+      </div><figcaption>4 Ortsmarke: wo gedreht wurde</figcaption></figure>
+
+      <figure><div class="v-buehne"><img class="v-bild" src="sprecher-studio.jpg" alt="">
+        <div class="v-zitat"><div class="v-pixel">Gutes Licht schlägt jede <em>Kamera.</em></div></div>
+      </div><figcaption>5 Kernaussage (ohne Namen; Zitate mit Namen: 14)</figcaption></figure>
+
+      <figure><div class="v-buehne"><img class="v-bild" src="sprecher-studio.jpg" alt="">
+        <div class="v-leiste v-ein"><div>Einleitung</div><div class="jetzt">Licht</div><div>Kamera</div><div>Schnitt</div></div>
+      </div><figcaption>6 Kapitelleiste: wo im Video man gerade ist</figcaption></figure>
+
+      <figure><div class="v-buehne"><img class="v-bild" src="sprecher-studio.jpg" alt="">
+        <div class="v-liste">
+          <div class="v-ein" style="--i:2"><b>01</b>Licht von der Seite</div>
+          <div class="v-ein" style="--i:5"><b>02</b>Ruhiger Hintergrund</div>
+          <div class="v-ein" style="--i:8"><b>03</b>Augen <em>scharf.</em></div>
+        </div>
+      </div><figcaption>9 Aufzählung links: Punkte nacheinander einblenden</figcaption></figure>
+      <figure><div class="v-buehne"><img class="v-bild" src="sprecher-studio.jpg" alt="">
+        <div class="v-liste" style="left:auto;right:30cqw;top:72%">
+          <div class="v-ein" style="--i:2"><b>01</b>Licht von der Seite</div>
+          <div class="v-ein" style="--i:5"><b>02</b>Ruhiger Hintergrund</div>
+          <div class="v-ein" style="--i:8"><b>03</b>Augen <em>scharf.</em></div>
+        </div>
+      </div><figcaption>9 Aufzählung über dunklem Bild: Dachzeile wird automatisch hell (kontrast)</figcaption></figure>
+    </div>
+    <button type="button" class="v-nochmal">Alle nochmal abspielen</button>
+    <button type="button" class="v-modus">Schrift: Pixel (umschalten auf weich)</button>
+    <p class="rubrik" style="margin-top:56px">Vollbilder: hell oder dunkel</p>
+    <p class="klein" style="margin-top:0">Je Video entscheiden. Im Code: <code>.dunkel</code> an Kapitelkarte und Grafik, <code>.hell</code> an der Endkarte; bei heller Endkarte <code>logo-farbig.svg</code> statt <code>logo-negativ.svg</code> (weiß mit Rot).</p>
+    <div class="v-raster">
+      <figure><div class="v-buehne"><div class="v-kapitel">
+        <div class="v-rubrik v-ein">Kapitel 02</div><div class="v-titel v-pixel" style="--i:1">Das richtige <em>Licht.</em></div>
+      </div></div><figcaption>2 Kapitelkarte hell</figcaption></figure>
+      <figure><div class="v-buehne"><div class="v-kapitel dunkel">
+        <div class="v-rubrik v-ein">Kapitel 02</div><div class="v-titel v-pixel" style="--i:1">Das richtige <em>Licht.</em></div>
+      </div></div><figcaption>2 Kapitelkarte dunkel</figcaption></figure>
+      <figure><div class="v-buehne"><div class="v-grafik">
+        <div><div class="v-rubrik v-ein">Grafik</div><div class="v-titel v-pixel" style="--i:1">Wofür die Zeit <em>draufgeht.</em></div><p class="v-ein" style="--i:2">Anteile an einem Drehtag, Beispielwerte.</p></div>
+        <div class="v-balken">
+          <div style="--i:0"><span>Licht</span><s style="--w:70%"></s><b>35 %</b></div>
+          <div style="--i:1"><span>Aufbau</span><s style="--w:50%"></s><b>25 %</b></div>
+          <div class="hervor" style="--i:2"><span>Drehen</span><s style="--w:40%"></s><b>20 %</b></div>
+          <div style="--i:3"><span>Warten</span><s style="--w:40%"></s><b>20 %</b></div>
+        </div>
+        <div class="v-quelle v-ein" style="--i:4">Quelle: eigene Schätzung</div>
+      </div></div><figcaption>8 Vollbild-Grafik hell</figcaption></figure>
+      <figure><div class="v-buehne"><div class="v-grafik dunkel">
+        <div><div class="v-rubrik v-ein">Grafik</div><div class="v-titel v-pixel" style="--i:1">Wofür die Zeit <em>draufgeht.</em></div><p class="v-ein" style="--i:2">Anteile an einem Drehtag, Beispielwerte.</p></div>
+        <div class="v-balken">
+          <div style="--i:0"><span>Licht</span><s style="--w:70%"></s><b>35 %</b></div>
+          <div style="--i:1"><span>Aufbau</span><s style="--w:50%"></s><b>25 %</b></div>
+          <div class="hervor" style="--i:2"><span>Drehen</span><s style="--w:40%"></s><b>20 %</b></div>
+          <div style="--i:3"><span>Warten</span><s style="--w:40%"></s><b>20 %</b></div>
+        </div>
+        <div class="v-quelle v-ein" style="--i:4">Quelle: eigene Schätzung</div>
+      </div></div><figcaption>8 Vollbild-Grafik dunkel</figcaption></figure>
+      <figure><div class="v-buehne hilfslinien"><div class="v-ende hell">
+        <div class="v-platz v-ein">Nächstes Video</div><div class="v-platz v-ein" style="--i:1">Playlist</div>
+        <div class="v-fuss v-ein" style="--i:2"><img src="../logo/final/logo-farbig.svg" alt="Michael Oeser"><span>Danke fürs <em>Zuschauen.</em></span></div>
+      </div></div><figcaption>7 Endkarte hell (gestrichelt: Platz für YouTube-Elemente, im Video unsichtbar)</figcaption></figure>
+      <figure><div class="v-buehne hilfslinien"><div class="v-ende">
+        <div class="v-platz v-ein">Nächstes Video</div><div class="v-platz v-ein" style="--i:1">Playlist</div>
+        <div class="v-fuss v-ein" style="--i:2"><img src="../logo/final/logo-negativ.svg" alt="Michael Oeser"><span>Danke fürs <em>Zuschauen.</em></span></div>
+      </div></div><figcaption>7 Endkarte dunkel (gestrichelt: Platz für YouTube-Elemente, im Video unsichtbar)</figcaption></figure>
+    </div>
+    <button type="button" class="v-nochmal">Alle nochmal abspielen</button>
+    <button type="button" class="v-modus">Schrift: Pixel (umschalten auf weich)</button>
+  </section>
+
+  <section>
+    <p class="rubrik">Einblendungen und Textmarker</p>
+    <p class="klein" style="margin-top:0">10 liegt als Untertitel über dem Bild, 11 bis 14 sind Vollbilder in hell und mit <code>.dunkel</code> dunkel. Textmarker: Wörter in <code>&lt;mark class="teilen"&gt;</code> werden nacheinander mit einem leicht durchscheinenden Balken markiert. Bei 13 wandert der rote Rahmen (<code>.jetzt</code>) von Karte zu Karte.</p>
+    <div class="v-raster">
+    <figure><div class="v-buehne"><img class="v-bild" src="sprecher-studio.jpg" alt="">
+      <div class="v-unter teilen">Licht ist <em>wichtiger</em> als die Kamera</div></div>
+      <figcaption>10 Untertitel-Zeile (über dem Bild, nicht ganzseitig)</figcaption></figure>
+    </div>
+    <div class="v-raster">
+    <figure><div class="v-buehne"><div class="v-marker"><span class="v-rubrik">Fotomagazin · fotomagazin.de</span>
+      <p>Studie zeigt: <mark class="teilen">gutes Licht schlägt jede teure Kamera</mark> – auch im Alltag</p></div></div>
+      <figcaption>11 Textmarker hell (Balken in Tinte)</figcaption></figure>
+    <figure><div class="v-buehne"><div class="v-marker dunkel"><span class="v-rubrik">Fotomagazin · fotomagazin.de</span>
+      <p>Studie zeigt: <mark class="teilen">gutes Licht schlägt jede teure Kamera</mark> – auch im Alltag</p></div></div>
+      <figcaption>11 Textmarker dunkel</figcaption></figure>
+    <figure><div class="v-buehne"><div class="v-vergleich">
+      <div class="v-ein" style="--i:1"><span class="v-rubrik">Vorher</span><div class="v-kopf">Der <em>Knipser</em></div><p>Drückt ab, wenn es passt.</p><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-2h5L16 7"/></svg></div>
+      <div class="v-ein" style="--i:4"><span class="v-rubrik">Nachher</span><div class="v-kopf">Der <em>Fotograf</em></div><p>Wartet, bis das Licht stimmt.</p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div>
+    </div></div><figcaption>12 Vergleich hell</figcaption></figure>
+    <figure><div class="v-buehne"><div class="v-vergleich dunkel">
+      <div class="v-ein" style="--i:1"><span class="v-rubrik">Vorher</span><div class="v-kopf">Der <em>Knipser</em></div><p>Drückt ab, wenn es passt.</p><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-2h5L16 7"/></svg></div>
+      <div class="v-ein" style="--i:4"><span class="v-rubrik">Nachher</span><div class="v-kopf">Der <em>Fotograf</em></div><p>Wartet, bis das Licht stimmt.</p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div>
+    </div></div><figcaption>12 Vergleich dunkel</figcaption></figure>
+    <figure><div class="v-buehne"><div class="v-fokus">
+      <div class="v-ein" style="--i:1"><span class="v-rubrik">01</span><div class="v-kopf">Was man sieht</div><p>das Motiv</p></div>
+      <div class="v-ein jetzt" style="--i:3"><span class="v-rubrik">02</span><div class="v-kopf">Wie das <em>Licht</em> fällt</div><p>der eigentliche Grund</p></div>
+      <div class="v-ein" style="--i:5"><span class="v-rubrik">03</span><div class="v-kopf">Was man fühlt</div><p>die Wirkung</p></div>
+    </div></div><figcaption>13 Drei Karten mit Fokus hell</figcaption></figure>
+    <figure><div class="v-buehne"><div class="v-fokus dunkel">
+      <div class="v-ein" style="--i:1"><span class="v-rubrik">01</span><div class="v-kopf">Was man sieht</div><p>das Motiv</p></div>
+      <div class="v-ein jetzt" style="--i:3"><span class="v-rubrik">02</span><div class="v-kopf">Wie das <em>Licht</em> fällt</div><p>der eigentliche Grund</p></div>
+      <div class="v-ein" style="--i:5"><span class="v-rubrik">03</span><div class="v-kopf">Was man fühlt</div><p>die Wirkung</p></div>
+    </div></div><figcaption>13 Drei Karten mit Fokus dunkel</figcaption></figure>
+    <figure><div class="v-buehne"><div class="v-zitat-voll">
+      <blockquote class="v-pixel">Ein gutes Bild erzählt mehr, als man <em>sieht.</em></blockquote>
+      <span class="v-strich"></span><span class="v-rubrik v-ein" style="--i:6">Michael Oeser</span></div></div>
+      <figcaption>14 Vollbild-Zitat hell</figcaption></figure>
+    <figure><div class="v-buehne"><div class="v-zitat-voll dunkel">
+      <blockquote class="v-pixel">Ein gutes Bild erzählt mehr, als man <em>sieht.</em></blockquote>
+      <span class="v-strich"></span><span class="v-rubrik v-ein" style="--i:6">Michael Oeser</span></div></div>
+      <figcaption>14 Vollbild-Zitat dunkel</figcaption></figure>
+    </div>
+    <p class="rubrik" style="margin-top:56px">Abo-Aufruf</p>
+    <p class="klein" style="margin-top:0">16 Abo-Aufruf über dem Bild, immer auf eigener Fläche: hell (Papier) oder mit <code>.dunkel</code> (Nacht), passend zum Bild wählen. Wörter kommen nacheinander, dann der rote Strich, dann wird die Kontur der Icons nacheinander rot, sie bleiben ungefüllt. Bis fertig etwa 4 s.</p>
+    <div class="v-raster">
+    <figure><div class="v-buehne"><img class="v-bild" src="sprecher-studio.jpg" alt="">
+      <div class="v-abo"><span class="v-text teilen">Abonnieren, liken und die <em>Glocke.</em></span><span class="v-abo-icons"><i style="--i:0"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></i><i style="--i:1"><svg viewBox="0 0 24 24"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h6a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.6 21H7"/></svg></i><i style="--i:2"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></i></span><span class="v-strich"></span></div></div>
+      <figcaption>16 Abo-Aufruf hell</figcaption></figure>
+    <figure><div class="v-buehne"><img class="v-bild" src="sprecher-studio.jpg" alt="">
+      <div class="v-abo dunkel"><span class="v-text teilen">Abonnieren, liken und die <em>Glocke.</em></span><span class="v-abo-icons"><i style="--i:0"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></i><i style="--i:1"><svg viewBox="0 0 24 24"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h6a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.6 21H7"/></svg></i><i style="--i:2"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></i></span><span class="v-strich"></span></div></div>
+      <figcaption>16 Abo-Aufruf dunkel</figcaption></figure>
+    </div>
+    <button type="button" class="v-nochmal">Alle nochmal abspielen</button>
+    <button type="button" class="v-modus">Schrift: Pixel (umschalten auf weich)</button>
+  </section>
+
+  <section>
+    <p class="rubrik">Websites und Screen Recordings</p>
+    <p class="klein" style="margin-top:0">15 Browserfenster: flach, mit Adresszeile und Dachzeile; das Fenster bleibt immer hell, <code>.dunkel</code> färbt nur den Grund. Im Fenster steht ein ganzseitiger Screenshot oder ein Screen Recording. Abläufe: langsam scrollen, Bereich rot markieren und heranholen, Klick mit Zeiger und rotem Ring, Handyrahmen, kleines Fenster neben dir.</p>
+    <div class="v-raster">
+      <figure><div class="v-buehne" data-ablauf="scroll"><div class="v-web">
+        <span class="v-rubrik v-ein">— Meine Website</span>
+        <div class="v-fenster"><div class="v-kopf-leiste"><i></i><i></i><i></i><span class="v-adresse">michaeloeser.com</span></div>
+          <div class="v-seite"><div class="v-inhalt"><img src="beispiel-website.jpg" alt=""></div></div></div>
+      </div></div><figcaption>15a Vollbild hell: langsames Scrollen durch die Seite</figcaption></figure>
+      <figure><div class="v-buehne" data-ablauf="scroll"><div class="v-web dunkel">
+        <span class="v-rubrik v-ein">— Meine Website</span>
+        <div class="v-fenster"><div class="v-kopf-leiste"><i></i><i></i><i></i><span class="v-adresse">michaeloeser.com</span></div>
+          <div class="v-seite"><div class="v-inhalt"><img src="beispiel-website.jpg" alt=""></div></div></div>
+      </div></div><figcaption>15a Vollbild dunkel</figcaption></figure>
+    </div>
+    <div class="v-raster">
+      <figure><div class="v-buehne" data-ablauf="zoom"><div class="v-web">
+        <span class="v-rubrik v-ein">— Meine Website</span>
+        <div class="v-fenster"><div class="v-kopf-leiste"><i></i><i></i><i></i><span class="v-adresse">michaeloeser.com</span></div>
+          <div class="v-seite"><div class="v-inhalt"><img src="beispiel-website.jpg" alt="">
+            <div class="v-bereich" style="left:3%;top:44%;width:46%;height:50%"></div></div></div></div>
+      </div></div><figcaption>15b Vollbild hell: Bereich markieren, dann heranholen</figcaption></figure>
+      <figure><div class="v-buehne" data-ablauf="zoom"><div class="v-web dunkel">
+        <span class="v-rubrik v-ein">— Meine Website</span>
+        <div class="v-fenster"><div class="v-kopf-leiste"><i></i><i></i><i></i><span class="v-adresse">michaeloeser.com</span></div>
+          <div class="v-seite"><div class="v-inhalt"><img src="beispiel-website.jpg" alt="">
+            <div class="v-bereich" style="left:3%;top:44%;width:46%;height:50%"></div></div></div></div>
+      </div></div><figcaption>15b Vollbild dunkel</figcaption></figure>
+    </div>
+    <div class="v-raster">
+      <figure><div class="v-buehne" data-ablauf="klick"><div class="v-web">
+        <span class="v-rubrik v-ein">— Screen Recording</span>
+        <div class="v-fenster"><div class="v-kopf-leiste"><i></i><i></i><i></i><span class="v-adresse">michaeloeser.com</span></div>
+          <div class="v-seite"><div class="v-inhalt"><img src="beispiel-website.jpg" alt="">
+            <div class="v-ring"></div><div class="v-zeiger"><svg viewBox="0 0 22 30"><path d="M1 1v24l6-6 4 10 4-2-4-10h9z" fill="#151514" stroke="#fff" stroke-width="1.5"/></svg></div></div></div></div>
+      </div></div><figcaption>15c Screen Recording hell: Zeiger, Klickring, Kamera fährt mit (hier simuliert)</figcaption></figure>
+      <figure><div class="v-buehne" data-ablauf="klick"><div class="v-web dunkel">
+        <span class="v-rubrik v-ein">— Screen Recording</span>
+        <div class="v-fenster"><div class="v-kopf-leiste"><i></i><i></i><i></i><span class="v-adresse">michaeloeser.com</span></div>
+          <div class="v-seite"><div class="v-inhalt"><img src="beispiel-website.jpg" alt="">
+            <div class="v-ring"></div><div class="v-zeiger"><svg viewBox="0 0 22 30"><path d="M1 1v24l6-6 4 10 4-2-4-10h9z" fill="#151514" stroke="#fff" stroke-width="1.5"/></svg></div></div></div></div>
+      </div></div><figcaption>15c Screen Recording dunkel</figcaption></figure>
+    </div>
+    <div class="v-raster">
+      <figure><div class="v-buehne" data-ablauf="handy"><div class="v-web">
+        <div class="v-handy"><div class="v-seite"><div class="v-inhalt"><img src="beispiel-website-mobil.jpg" alt=""></div></div></div>
+        <span class="v-rubrik v-ein" style="align-self:center;margin:0">michaeloeser.com · mobil</span>
+      </div></div><figcaption>15d Handy hell</figcaption></figure>
+      <figure><div class="v-buehne" data-ablauf="handy"><div class="v-web dunkel">
+        <div class="v-handy"><div class="v-seite"><div class="v-inhalt"><img src="beispiel-website-mobil.jpg" alt=""></div></div></div>
+        <span class="v-rubrik v-ein" style="align-self:center;margin:0">michaeloeser.com · mobil</span>
+      </div></div><figcaption>15d Handy dunkel</figcaption></figure>
+    </div>
+    <div class="v-raster">
+      <figure><div class="v-buehne" data-ablauf="scroll"><img class="v-bild" src="sprecher-studio.jpg" alt="">
+        <div class="v-fenster klein"><div class="v-kopf-leiste"><i></i><i></i><i></i><span class="v-adresse">michaeloeser.com</span></div>
+          <div class="v-seite"><div class="v-inhalt"><img src="beispiel-website.jpg" alt=""></div></div></div>
+      </div><figcaption>15e Neben dir: kleines Fenster auf der freien Bildseite (Fenster immer hell)</figcaption></figure>
+    </div>
+    <button type="button" class="v-nochmal">Alle nochmal abspielen</button>
+  </section>
+
+  <section>
+    <p class="rubrik">Regeln für Motion Graphics</p>
+    <ul>
+      <li>Grundton hell (Papier) oder dunkel (Nacht), je Film eins davon durchziehen.</li>
+      <li>Fotos auf der Website schwarz-weiß; Videos bleiben farbig. Bilder ohne Rahmen und Schatten.</li>
+      <li>Formate: 16:9 für Film, 3:2 für Fotos, 9:16 für Reels.</li>
+      <li>Logo am Ende oder klein in einer Ecke, mit Abstand zum Rand.</li>
+      <li>Flach: keine Schatten, keine Verläufe, keine Glanzeffekte.</li>
+      <li>Keine Schrift im Video kleiner als 3cqw (11,7 px im Handy-Player, 58 px bei 1080p); Ausnahmen: Adresszeile im Browserfenster, Dachzeilen und Listenziffern.</li>
+      <li>Dachzeilen (Rubriken) im Video 2,2cqw (auf der Kapitelkarte 2,4cqw), Gewicht 400, normale Sperrung, volle Helligkeit und nur auf eigener Fläche; nicht frei über dem Bild, nicht im Hochformat.</li>
+      <li>Rote Listenziffern 2,1cqw, kleiner als der Listentext.</li>
+      <li>Textblöcke im Video mit Zeilenabstand 1,15.</li>
+      <li>Kapitelkarte im Video hell, etwa 2,5 s stehend ohne Sprache und ohne Ton; sie blendet 0,3 s in der Sprechpause über dem laufenden Bild ein.</li>
+      <li>Roter Rahmen (<code>.v-bereich</code>) kräftig (4 px bei 1080p), genau um das Element gemessen, ohne Ton; danach ruhig auf das Detail heranfahren, direkt zum nächsten Detail weiter statt zurück. Bei vielen Rahmen kurz hintereinander kein Zoom.</li>
+      <li>Browserfenster bleiben hell, auch im dunklen Film.</li>
+      <li>Durchstreichen dick (<code>.v-durch</code>), der Strich zieht sich von links auf.</li>
+      <li>Überschrift wie gesprochen setzen: sagt der Sprecher einen Satz als Ganzes, steht er ganz in einer Schrift (nicht halb Sans, halb Serife).</li>
+    </ul>
+  </section>
+</main>
+<script>
+  // Liest alle Werte aus designsystem.css, damit Änderungen dort hier sofort sichtbar sind.
+  const css = getComputedStyle(document.documentElement);
+  const wert = n => css.getPropertyValue(n).trim();
+  const neuStart = els => { els.forEach(e => { e.classList.add('zurueck'); e.classList.remove('an'); }); void document.body.offsetWidth; els.forEach(e => e.classList.remove('zurueck')); requestAnimationFrame(() => els.forEach(e => e.classList.add('an'))); };
+
+  // Wörter zerlegen für Untertitel (10) und Textmarker (11); das Leerzeichen hängt am Wort, damit der Marker durchläuft
+  document.querySelectorAll('.teilen').forEach(el => {
+    let n = 0;
+    const teile = knoten => [...knoten.childNodes].forEach(k => {
+      if (k.nodeType !== 3) return teile(k);
+      const frag = document.createDocumentFragment();
+      (k.textContent.match(/\s+|\S+\s*/g) || []).forEach(w => {
+        if (!w.trim()) return frag.append(w);
+        const s = document.createElement('span'); s.className = 'v-wort'; s.textContent = w;
+        s.style.setProperty('--i', n); s.style.setProperty('--j', n++); frag.append(s);
+      });
+      k.replaceWith(frag);
+    });
+    teile(el);
+  });
+  // Drei Karten (13): Rahmen wandert einmal durch und bleibt auf der mittleren Karte
+  const fokusLauf = f => { const k = [...f.children], setze = c => k.forEach(x => x.classList.toggle('jetzt', x === c));
+    k.forEach((c, i) => setTimeout(() => setze(c), 900 + i * 1100)); setTimeout(() => setze(k[1]), 900 + k.length * 1100); };
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 15 Browserfenster: Abläufe Scrollen, Bereich heranholen, Klick
+  const setze = (el, css, dauer, ease = 'var(--ease-weich)') => { el.style.transition = dauer ? `transform ${dauer}s ${ease}, left ${dauer}s ${ease}, top ${dauer}s ${ease}` : 'none'; Object.assign(el.style, css); };
+  const timer = new Map();
+  function webSpielen(b) {
+    (timer.get(b) || []).forEach(clearTimeout); const t = []; timer.set(b, t); const spaeter = (ms, fn) => t.push(setTimeout(fn, ms));
+    
+    const s = b.querySelector('.v-seite'), inh = b.querySelector('.v-inhalt'), bereich = b.querySelector('.v-bereich'),
+          zeiger = b.querySelector('.v-zeiger'), ring = b.querySelector('.v-ring'), art = b.dataset.ablauf;
+    setze(inh, {transform: 'none'}, 0); const bild = inh.querySelector('img'); setze(bild, {transform: 'none'}, 0); bereich && bereich.classList.remove('an'); ring && ring.classList.remove('an');
+    if (zeiger) setze(zeiger, {left: '70%', top: '75%'}, 0);
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (still) return;
+      // Scrollen: der lange Screenshot fährt ruhig nach oben (bis zu gut zwei Fensterhöhen)
+      const weg = Math.min(bild.offsetHeight - s.clientHeight, s.clientHeight * 2.2);
+      if (art === 'scroll' || art === 'handy') spaeter(1200, () => setze(bild, {transform: `translateY(${-weg}px)`}, 7, 'cubic-bezier(.45,0,.55,1)'));
+      if (art === 'zoom') { spaeter(1300, () => bereich.classList.add('an'));
+        spaeter(2100, () => { inh.style.transformOrigin = '20% 75%'; setze(inh, {transform: 'scale(1.7)'}, 1.4); }); }
+      if (art === 'klick') { spaeter(900, () => setze(zeiger, {left: '91%', top: '7%'}, 1.2));
+        spaeter(2200, () => { setze(ring, {left: '91%', top: '7%'}, 0); ring.classList.add('an'); });
+        spaeter(2500, () => { inh.style.transformOrigin = '95% 4%'; setze(inh, {transform: 'scale(1.6)'}, 1.4); }); }
+    }));
+  }
+
+  const vb = [...document.querySelectorAll('.v-buehne')];
+  // Pixel-Einblendung: Verzögerung wie beim weichen Einblenden (--i mal 0,14 s), Dauer 0,7 s wie auf der Website
+  const pixelEls = [...document.querySelectorAll('.v-pixel')];
+  let modus = 'pixel';
+  const pixelSpielen = (wo = document) => {
+    if (modus !== 'pixel') return;
+    const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    pixelEls.filter(el => wo.contains(el)).forEach(el => {
+      const setze = pixel(el, pixelEls.indexOf(el) + 1); setze(ruhig ? 1 : 0); if (ruhig) return;
+      const start = performance.now() + 300 + (parseFloat(el.style.getPropertyValue('--i')) || 0) * 140;
+      const schritt = jetzt => { const p = Math.min(1, Math.max(0, (jetzt - start) / 700)); setze(p); if (p < 1) requestAnimationFrame(schritt); };
+      requestAnimationFrame(schritt);
+    });
+  };
+  const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vSpielen = () => { neuStart(vb); pixelSpielen(); if (!ruhig()) document.querySelectorAll('.v-fokus').forEach(fokusLauf); document.querySelectorAll('[data-ablauf]').forEach(webSpielen); };
+  // Jede Bühne spielt neu, sobald sie ins Bild scrollt, damit man die Auftritte auch weiter unten sieht
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+    neuStart([e.target]); pixelSpielen(e.target); if (!ruhig()) e.target.querySelectorAll('.v-fokus').forEach(fokusLauf); if (e.target.dataset.ablauf) webSpielen(e.target); }), {threshold: .5});
+  document.fonts.ready.then(() => vb.forEach(b => io.observe(b)));
+  document.querySelectorAll('.v-modus').forEach(k => k.onclick = () => {
+    modus = modus === 'pixel' ? 'weich' : 'pixel';
+    pixelEls.forEach(el => { el.classList.toggle('v-ein', modus === 'weich'); pixel(el)(1); });
+    document.querySelectorAll('.v-modus').forEach(m => m.textContent = modus === 'pixel' ? 'Schrift: Pixel (umschalten auf weich)' : 'Schrift: weich (umschalten auf Pixel)');
+    vSpielen();
+  });
+  document.querySelectorAll('.v-nochmal').forEach(k => k.onclick = vSpielen);
+  document.fonts.ready.then(() => setTimeout(vSpielen, 300));
+  // Dachzeilen über dem Bild: dunkel auf hellem, hell auf dunklem Hintergrund
+  document.querySelectorAll('.v-liste > .v-rubrik').forEach(el => {
+    const bild = el.closest('.v-buehne').querySelector('.v-bild'); if (!bild) return;
+    const los = () => kontrast(el, bild); bild.complete ? los() : bild.addEventListener('load', los);
+  });
+</script>
+</body>
+</html>

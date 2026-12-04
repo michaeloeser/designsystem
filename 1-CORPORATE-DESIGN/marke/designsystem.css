@@ -1,6 +1,6 @@
 /* Designsystem Michael Oeser – einzige Quelle für Farben, Schrift und Bewegung.
    Werte stammen von michaeloeser.com (1-WEBSITE/public_html/assets/css/neu.css) und den Logos in ../logo/final/.
-   Ändern, ergänzen, streichen: nur hier. designsystem.html zeigt automatisch den aktuellen Stand. */
+   Ändern, ergänzen, streichen: nur hier. Die Übersichtsseiten (designsystem.html, website.html, video-bausteine.html, layouts.html) zeigen automatisch den aktuellen Stand. */
 
 @font-face{font-family:Geist;font-weight:400;src:url(../../1-WEBSITE/public_html/assets/fonts/geist-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Geist;font-weight:500;src:url(../../1-WEBSITE/public_html/assets/fonts/geist-latin-500-normal.woff2) format("woff2")}
@@ -167,7 +167,7 @@
 @property --strich{syntax:"<percentage>";inherits:false;initial-value:0%}
 
 /* ===== Einblendungen 10 bis 14, ergänzt am 28.11.2026: Untertitel, Textmarker, Vergleich, drei Karten, Vollbild-Zitat ===== */
-/* Wörter einzeln: designsystem.html (oder HyperFrames) setzt je Wort <span class="v-wort" style="--i:n;--j:n">; Klasse .teilen markiert, was zerlegt wird */
+/* Wörter einzeln: video-bausteine.html (oder HyperFrames) setzt je Wort <span class="v-wort" style="--i:n;--j:n">; Klasse .teilen markiert, was zerlegt wird */
 .v-wort{display:inline-block}
 
 /* 10 Untertitel-Zeile */
