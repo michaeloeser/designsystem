@@ -63,6 +63,7 @@
    Website: Stärke Light (Strich 12 auf 256). Video: Regular (16). Immer Linie, nie Fill/Duotone.
    Farbe über currentColor, Rot nur als einzelner Akzent. Größen Web 14/20/24 px, Video in cqw. */
 .icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:12}
+.icon path{fill:currentColor;stroke:none} /* Original-SVGs von Phosphor sind gefüllte Umrisse */
 .v-buehne .icon{width:4cqw;height:4cqw;stroke-width:16}
 .textlink{display:inline-flex;align-items:center;gap:8px;font:500 15px var(--schrift);color:var(--tinte);text-decoration:none;padding-bottom:4px;border-bottom:1px solid var(--linie);transition:border-color .3s,scale .16s var(--ease)}
 .textlink:hover{border-color:var(--tinte)}
