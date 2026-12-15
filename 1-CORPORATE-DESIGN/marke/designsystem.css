@@ -99,6 +99,12 @@
 .v-strich{display:block;height:max(2px,.12cqw);background:var(--rot);transform:scaleX(0);transform-origin:left;transition:transform var(--dauer-lang) var(--ease-weich)}
 .an .v-strich{transform:scaleX(1)}
 
+/* Karte hinter Bauchbinde (1) und Ortsmarke (4), Standard seit 15.12.2026: Papier, mit .dunkel Nacht.
+   .ohne = kein Hintergrund, Ausnahme nur für ruhige, dunkle Bildstellen */
+:is(.v-bauchbinde,.v-ort):not(.ohne){padding:1.5cqw 2.2cqw 1.7cqw;background:var(--papier);color:var(--tinte);border-radius:var(--radius);opacity:0;transform:translateY(.8cqw);transition:opacity var(--dauer-lang) var(--ease),transform var(--dauer-lang) var(--ease)}
+.an :is(.v-bauchbinde,.v-ort):not(.ohne){opacity:1;transform:none}
+:is(.v-bauchbinde,.v-ort).dunkel:not(.ohne){background:var(--nacht) var(--korn-hell);color:var(--nacht-text)}
+
 /* 1 Bauchbinde: Name und Rolle unten links */
 .v-bauchbinde{position:absolute;left:5cqw;bottom:6cqw}
 .v-bauchbinde .v-strich{width:3cqw;margin-bottom:1cqw}
@@ -119,7 +125,8 @@
 .v-ort{position:absolute;left:5cqw;top:5cqw;display:flex;gap:1cqw;align-items:baseline}
 .v-ort i{width:1.5cqw;height:2cqw;background:var(--rot);flex:none;-webkit-mask:var(--pin) center/contain no-repeat;mask:var(--pin) center/contain no-repeat;transform:scale(0);transform-origin:50% 100%;transition:transform var(--dauer) var(--ease);--pin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath fill-rule='evenodd' d='M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0zm0 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10z'/%3E%3C/svg%3E")}
 .an .v-ort i{transform:scale(1)}
-.v-ort b{display:block;font-size:4cqw;font-weight:500;letter-spacing:-.02em}
+.v-ort b{display:block;font-size:4cqw;font-weight:500;letter-spacing:-.02em;line-height:1}
+.v-ort .v-rubrik{display:block;margin-top:.8cqw;line-height:1.2}
 
 /* 5 Kernaussage: eine Headline groß über dem Bild, kursives Ende, ohne Namen (Zitate mit Namen: 14 Vollbild-Zitat) */
 .v-zitat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 12cqw;background:rgba(15,15,14,.72)}
