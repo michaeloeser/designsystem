@@ -275,6 +275,62 @@
 .an .v-web .v-fenster,.an .v-web .v-handy,.an .v-fenster.klein{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){.v-ring{animation:none!important}}
 
+/* ===== 17–23 Einblendungen mit eigener Aufgabe, freigegeben am 15.12.2026. Regeln zum Einsatz: youtube-edit-Skill =====
+   Grund .v-grund ist Papier, mit .dunkel Nacht. Dunkel ist die Umkehrung: was hell schwarz hinterlegt ist, ist dort hell hinterlegt. */
+.v-grund{position:absolute;inset:0;background:var(--papier);color:var(--tinte);--flaeche:var(--papier-tief);--rand:var(--linie);--leise:var(--grau);--voll:var(--tinte);--voll-text:var(--papier)}
+.v-grund.dunkel{background:var(--nacht);color:var(--nacht-text);--flaeche:var(--nacht-tief);--rand:var(--nacht-linie);--leise:var(--nacht-grau);--voll:var(--nacht-text);--voll-text:var(--nacht)}
+.v-grund:not(.dunkel)::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--korn);opacity:var(--korn-staerke);mix-blend-mode:multiply}
+/* Sprecher im Layout Geteilt (42cqw) oder Klein (22cqw); im Video steckt das <video> darin */
+.v-sprecher{position:absolute;overflow:hidden;border-radius:var(--radius)}
+.v-sprecher :is(img,video){display:block;width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+.v-sprecher.geteilt{width:42cqw;height:42cqw;right:5cqw;top:calc(50% - 21cqw)}
+.v-sprecher.klein{width:22cqw;height:22cqw;right:5cqw;bottom:5cqw}
+
+/* 17 Einfache Tafel: Rubrik, Titel, ein Satz, höchstens ein Zusatz */
+.v-tafel{position:absolute;left:5cqw;top:calc(50% - 21cqw);width:43cqw;height:42cqw;display:flex;flex-direction:column;align-items:flex-start}
+.v-tafel .v-titel{font-size:5.4cqw;font-weight:500;letter-spacing:var(--sperrung-eng);line-height:1;margin:1cqw 0 1.6cqw}
+.v-tafel p{font-size:3cqw;line-height:1.15;color:var(--leise);margin:0}
+.v-tafel .v-zusatz{margin-top:auto}
+
+/* 18 Kommentar: zweite Stimme */
+.v-kommentar{position:absolute;left:5cqw;top:5cqw;max-width:31cqw;padding:1.3cqw 1.8cqw 1.5cqw;background:var(--papier);color:var(--tinte);border-radius:var(--radius);font-size:3cqw;line-height:1.1}
+.v-kommentar .v-rubrik{display:block;margin-bottom:.4cqw}
+.v-kommentar::after{content:"";position:absolute;left:3cqw;top:calc(100% - 1px);width:2cqw;height:1.5cqw;background:inherit;clip-path:polygon(0 0,100% 0,0 100%)}
+.v-kommentar.dunkel{background:var(--nacht) var(--korn-hell);color:var(--nacht-text)}
+
+/* 19 Stempel: Pointe */
+.v-stempel{display:inline-block;border:max(2px,.2cqw) solid var(--rot);border-radius:var(--radius);padding:.6cqw 1.4cqw;font-size:3cqw;font-weight:500;line-height:1.1;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:rotate(-7deg) scale(1.15);transition:opacity .22s var(--ease-weich),transform .22s var(--ease-weich);transition-delay:1.8s}
+.an .v-stempel{opacity:1;transform:rotate(-7deg)}
+
+/* 20 Chat: gespielter Dialog */
+.v-chat{display:flex;flex-direction:column;gap:1cqw;width:100%}
+.v-chat div{max-width:36cqw;box-sizing:border-box;padding:1cqw 1.5cqw 1.1cqw;border-radius:var(--radius);font-size:3cqw;line-height:1.12;align-self:flex-start;background:var(--flaeche);border:1px solid var(--rand)}
+.v-chat .ich{align-self:flex-end;background:var(--voll);color:var(--voll-text);border-color:transparent}
+
+/* 21 Pillenreihe: Überblick, aktueller Begriff markiert */
+.v-pillen{display:flex;flex-wrap:wrap;gap:.9cqw}
+.v-pillen span{border-radius:999px;padding:.5cqw 1.6cqw .6cqw;font-size:3cqw;line-height:1.15;color:var(--leise);box-shadow:inset 0 0 0 max(1px,.1cqw) var(--rand);transition:color .3s,background .3s,box-shadow .3s}
+.v-pillen .jetzt{background:var(--voll);color:var(--voll-text);box-shadow:none}
+
+/* 22 Fenster mit Randspalte: Fenster steht, Text wechselt */
+.v-neben .v-fenster{position:absolute;left:5cqw;top:calc(50% - 18.4cqw);width:60cqw;box-sizing:border-box;color:var(--tinte)}
+.v-neben .v-spalte{position:absolute;right:5cqw;top:5cqw;width:22cqw}
+.v-neben .v-schritt{position:absolute;inset:0 0 auto;opacity:0;transition:opacity .3s var(--ease-weich)}
+.v-neben .v-schritt.jetzt{opacity:1}
+.v-neben .v-titel{font-size:4cqw;font-weight:500;letter-spacing:-.04em;line-height:1;margin:.8cqw 0 1.2cqw}
+.v-neben p{font-size:3cqw;line-height:1.12;margin:0;color:var(--leise)}
+.v-neben .v-bereich{opacity:1;transition:left .5s var(--ease-weich),top .5s var(--ease-weich),width .5s var(--ease-weich),height .5s var(--ease-weich)}
+
+/* 23 Requisite: flacher Gegenstand statt Satz */
+.v-requisite{box-sizing:border-box;width:100%;background:var(--flaeche);border:1px solid var(--rand);border-radius:var(--radius);overflow:hidden;font-size:3cqw;line-height:1.15}
+.v-requisite .kopf{background:var(--voll);color:var(--voll-text);padding:.9cqw 1.6cqw}
+.v-requisite .innen{padding:1.8cqw 1.6cqw 2cqw}
+.v-requisite b{display:block;font-weight:500;font-size:4.4cqw;letter-spacing:-.04em;line-height:1;margin-bottom:1cqw}
+.v-laden{width:100%;font-size:3cqw;line-height:1.15}
+.v-laden i{display:block;height:1.2cqw;border-radius:999px;background:var(--rand);overflow:hidden;margin-bottom:1cqw}
+.v-laden i::before{content:"";display:block;height:100%;border-radius:999px;background:var(--rot);transform:translateX(-100%);transition:transform 1.4s var(--ease-weich) .7s}
+.an .v-laden i::before{transform:translateX(-38%)}
+
 /* Hell oder dunkel je Video: Vollbilder gibt es in beiden Tönen.
    Kapitelkarte und Grafik sind standardmäßig hell, mit .dunkel dunkel; die Endkarte ist dunkel, mit .hell hell. */
 .v-kapitel.dunkel,.v-grafik.dunkel{background:var(--nacht);color:var(--nacht-text)}
@@ -286,7 +342,7 @@
 /* Korn über jeder Bühne: auf Hell abdunkelnd (multiply), auf Dunkel aufhellend (screen) */
 .v-buehne:has(.v-kapitel:not(.dunkel),.v-grafik:not(.dunkel),.v-ende.hell,.v-marker:not(.dunkel),.v-vergleich:not(.dunkel),.v-fokus:not(.dunkel),.v-zitat-voll:not(.dunkel),.v-web:not(.dunkel))::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--korn);opacity:var(--korn-staerke);mix-blend-mode:multiply}
 /* Dunkle Flächen und Karten: helles Korn direkt im Hintergrund, so wirkt Nacht wie dunkles Grau statt Schwarz */
-.v-buehne:not(:has(.v-bild)),.v-fakt,.v-liste div,.v-kapitel.dunkel,.v-grafik.dunkel,.v-ende:not(.hell),.v-marker.dunkel,.v-vergleich.dunkel,.v-vergleich.dunkel > div,.v-fokus.dunkel,.v-fokus.dunkel > div,.v-zitat-voll.dunkel,.v-web.dunkel{background-image:var(--korn-hell)}
+.v-buehne:not(:has(.v-bild)),.v-fakt,.v-liste div,.v-kapitel.dunkel,.v-grafik.dunkel,.v-ende:not(.hell),.v-marker.dunkel,.v-vergleich.dunkel,.v-vergleich.dunkel > div,.v-fokus.dunkel,.v-fokus.dunkel > div,.v-zitat-voll.dunkel,.v-web.dunkel,.v-grund.dunkel{background-image:var(--korn-hell)}
 
 /* Pixel-Einblendung für Überschriften, Namen, Zahlen, Zitate (nicht für Fließtext). Bewegung steckt in designsystem.js */
 .v-pixel{display:block;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat}
