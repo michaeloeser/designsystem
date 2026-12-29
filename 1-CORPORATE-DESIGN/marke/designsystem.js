@@ -16,7 +16,7 @@ function pixel(el, startwert = 1) {
   const ease = k => 1 - Math.pow(1 - k, 3);
   return p => {
     if (p >= 1) { el.style.maskImage = el.style.webkitMaskImage = el.style.filter = ''; return; }
-    const k = ease(Math.max(0, p)) * 1.25;
+    const k = ease(Math.max(0, p)) * 1.25 - 1 / 18; // −1/18: bei Stand 0 kein Korn sichtbar (vorher standen Pixel schon vor der Einblendung)
     x.clearRect(0, 0, w, h);
     korn.forEach((n, i) => {
       const a = 1 - Math.min(1, Math.max(0, (n - k) * 18));
