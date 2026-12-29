@@ -338,7 +338,7 @@
 .v-laden i::before{content:"";display:block;height:100%;border-radius:999px;background:var(--rot);transform:translateX(-100%);transition:transform 1.4s var(--ease-weich) .7s}
 .an .v-laden i::before{transform:translateX(-38%)}
 
-/* Hell oder dunkel je Video: Vollbilder gibt es in beiden Tönen.
+/* Hell und dunkel, im selben Video mischbar: Vollbilder gibt es in beiden Tönen.
    Kapitelkarte und Grafik sind standardmäßig hell, mit .dunkel dunkel; die Endkarte ist dunkel, mit .hell hell. */
 .v-kapitel.dunkel,.v-grafik.dunkel{background:var(--nacht);color:var(--nacht-text)}
 .v-grafik.dunkel p,.v-grafik.dunkel .v-quelle{color:var(--nacht-grau)}
